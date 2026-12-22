@@ -5,10 +5,11 @@ export const ORDER_URL = 'https://order.online/business/gaucado-14231153' // sic
 const MAIN = 'https://guacadomexican.com'
 
 export const site = {
-  name: 'Guacado Mexican Grill',
+  name: 'Fresh Guacado Mexican Grill',
   email: 'guacadomexicangrill@gmail.com',
   hours: 'Mon – Sun · 10:30am – 3am',
   hoursShort: '10:30am – 3am',
+  hoursBar: 'Open every day, 10:30am to 3am',
   hoursOpen: 'Open every day · 10:30am – 3am',
   hoursLong: 'Open every day, 10:30am – 3am',
   hoursProse: 'Open every day from 10:30am to 3am',
@@ -22,12 +23,10 @@ export const site = {
 export const nav = [
   { label: 'Menu', to: '/menu', legacy: `${MAIN}/brooklyn-guacado-mexican-grill-food-menu` },
   { label: 'Order', href: ORDER_URL },
-  { label: 'Catering', to: '/catering', legacy: `${MAIN}/brooklyn-guacado-mexican-grill-catering` },
   {
     label: 'Jobs',
     href: 'https://tmt.spotapps.co/job-listings?spot_id=466389&callback_url=http%3A%2F%2Fguacadomexican.com%2F',
   },
-  { label: 'Locations', to: '/locations', legacy: `${MAIN}/brooklyn-guacado-mexican-grill-locations` },
   {
     label: 'Franchise Opportunities',
     href: `${MAIN}/brooklyn-guacado-mexican-grill-franchise-opportunities`,
@@ -41,10 +40,20 @@ export const links = {
   fullMenu: `${MAIN}/brooklyn-guacado-mexican-grill-food-menu`,
 }
 
+// Footer Rewards invite + app badges (chipotle.com footer slots).
+// PLACEHOLDERS: Guacado has no app or rewards program yet. These '#' links are for the client
+// demo only; put the real URLs here before the site goes live (nothing else needs to change).
+export const promoLinks = {
+  rewardsJoin: '#',
+  rewardsLearn: '#',
+  appStore: '#',
+  googlePlay: '#',
+}
+
 export const footerColumns = [
   {
     title: 'Explore',
-    items: ['Menu', 'Order', 'Catering', 'Locations'],
+    items: ['Menu', 'Order'],
   },
   {
     title: 'Company',
@@ -54,11 +63,11 @@ export const footerColumns = [
 ]
 
 export const occasions = [
-  'Birthdays', 'Holiday Parties', 'Corporate', 'Weddings', 'Rehearsal Dinners', 'Game Day',
+  'Birthdays', 'Holiday parties', 'Corporate lunches', 'Weddings', 'Rehearsal dinners', 'Game day',
 ]
 
 // Header shows these as text links; Order is the button, Jobs/Franchise live in the drawer + footer.
-export const headerNav = ['Menu', 'Catering', 'Locations']
+export const headerNav = ['Menu']
 
 export const stateNames = {
   NY: 'New York',

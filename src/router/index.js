@@ -1,17 +1,19 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '@/views/HomeView.vue'
 import { findStore, isOrderable } from '@/order/lib/catalog'
+import { goPath } from '@/order/lib/go'
 import { useOrder } from '@/order/useOrder'
+import locationList from '@/data/locations.json'
+import { locationStats } from '@/utils/locations'
 
-const BRAND = 'Guacado Mexican Grill'
+const BRAND = 'Fresh Guacado Mexican Grill'
+const stats = locationStats(locationList)
 
 // Menu, Catering and Locations get their own routes; Order, Jobs and Franchise stay
 // external (see src/data/site.js).
 export const routes = [
-  { path: '/', name: 'home', component: HomeView, meta: { title: BRAND } },
-  { path: '/menu', name: 'menu', component: () => import('@/views/MenuView.vue'), meta: { title: `Menu · Order Online · ${BRAND}` } },
-  { path: '/catering', name: 'catering', component: () => import('@/views/CateringView.vue'), meta: { title: `Catering · ${BRAND}` } },
-  { path: '/locations', name: 'locations', component: () => import('@/views/LocationsView.vue'), meta: { title: `Locations · ${BRAND}` } },
+  // Order-flow app: the root opens ordering (store picker, or the menu once a store is remembered).
+  { path: '/', redirect: '/order' },
+  { path: '/menu', name: 'menu', component: () => import('@/views/MenuView.vue'), meta: { title: 'Fresh Guacado Menu · Bowls, Tacos, Burritos & More', description: `Explore Fresh Guacado's menu of bowls, tacos, burritos, family kits, sides and drinks. Build your own and order pickup.` } },
   {
     // Mobile-first pickup ordering. Own shell (no marketing header/footer): meta.order hides them in App.vue.
     path: '/order',
@@ -26,16 +28,26 @@ export const routes = [
         // A remembered, orderable store skips the picker (LOC-03). "?change" forces it.
         beforeEnter: (to) => {
           const slug = useOrder().state.storeSlug
-          if (slug && !to.query.change) return { path: `/order/${slug}`, replace: true }
+          // no replace: the redirect takes the place of /order?go=..., so Back returns to the page the guest came from
+          if (slug && !to.query.change) return goPath(slug, to.query.go)
         },
       },
       { path: 'checkout', name: 'order-checkout', component: () => import('@/order/views/OrderCheckoutView.vue'), meta: { title: `Checkout · ${BRAND}` } },
-      { path: ':store', name: 'order-menu', component: () => import('@/order/views/OrderMenuView.vue'), props: true, meta: { title: `Order · ${BRAND}` } },
-      { path: ':store/build', name: 'order-build', component: () => import('@/order/views/OrderBuilderView.vue'), props: true, meta: { title: `Build your own · ${BRAND}` } },
+      // A store link (e.g. "Order pickup" on the locations page) remembers the store, then shows the menu.
+      { path: ':store', name: 'order-store', component: { render: () => null }, beforeEnter: () => ({ path: '/menu', replace: true }) },
+      { path: ':store/build', name: 'order-build', component: () => import('@/order/views/OrderBuilderView.vue'), props: true, meta: { title: `Build your own · ${BRAND}`, wide: true } },
+      { path: ':store/family', name: 'order-family', component: () => import('@/order/views/OrderFamilyView.vue'), props: true, meta: { title: `Family meals · ${BRAND}`, wide: true } },
+      { path: ':store/family/:slug', name: 'order-family-kit', component: () => import('@/order/views/OrderFamilyView.vue'), props: true, meta: { title: `Build your family meal · ${BRAND}`, wide: true } },
+      { path: ':store/kids', name: 'order-kids', component: () => import('@/order/views/OrderKidsView.vue'), props: true, meta: { title: `Kids meal · ${BRAND}`, wide: true } },
+      { path: ':store/kids/:slug', name: 'order-kids-item', component: () => import('@/order/views/OrderKidsView.vue'), props: true, meta: { title: `Build your kids meal · ${BRAND}`, wide: true } },
+      { path: ':store/drinks', name: 'order-drinks', component: () => import('@/order/views/OrderShelfView.vue'), props: (r) => ({ store: r.params.store, kind: 'drinks' }), meta: { title: `Drinks · ${BRAND}`, wide: true } },
+      { path: ':store/sides', name: 'order-sides', component: () => import('@/order/views/OrderShelfView.vue'), props: (r) => ({ store: r.params.store, kind: 'sides' }), meta: { title: `Sides & dips · ${BRAND}`, wide: true } },
+      { path: ':store/desserts', name: 'order-desserts', component: () => import('@/order/views/OrderShelfView.vue'), props: (r) => ({ store: r.params.store, kind: 'desserts' }), meta: { title: `Desserts · ${BRAND}`, wide: true } },
+      { path: ':store/catering/:slug', name: 'order-catering', component: () => import('@/order/views/OrderCateringView.vue'), props: true, meta: { title: `Catering order · ${BRAND}`, wide: true } },
       { path: ':store/item/:slug', name: 'order-item', component: () => import('@/order/views/OrderItemView.vue'), props: true, meta: { title: `Order · ${BRAND}` } },
     ],
   },
-  { path: '/:pathMatch(.*)*', redirect: '/' },
+  { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue'), meta: { title: `Page not found · ${BRAND}` } },
 ]
 
 export function createAppRouter(history = createWebHistory()) {
@@ -44,6 +56,10 @@ export function createAppRouter(history = createWebHistory()) {
     routes,
     scrollBehavior(to, from, saved) {
       if (saved) return saved
+      // Same page, only the query changed (e.g. the builder's ?step / ?base): stay where we are.
+      if (from.matched.length && to.path === from.path && to.hash === from.hash) return false
+      // The builder scrolls itself to ?step (e.g. after a refresh); don't jump back to the top.
+      if (to.name === 'order-build' && to.query.step) return false
       // Header is 68px; the menu page adds a 56px sticky tab bar.
       if (to.hash) return { el: to.hash, top: to.path === '/menu' ? 132 : 76, behavior: 'smooth' }
       return { top: 0, behavior: 'instant' }
@@ -57,6 +73,9 @@ export function createAppRouter(history = createWebHistory()) {
   })
   router.afterEach((to) => {
     document.title = to.meta.title ?? BRAND
+    const desc = to.meta.description
+    const tag = document.querySelector('meta[name="description"]')
+    if (desc && tag) tag.setAttribute('content', desc)
   })
   return router
 }

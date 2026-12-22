@@ -1,7 +1,9 @@
 <script setup>
+import { useLocationPicker } from '@/composables/useLocationPicker'
+const picker = useLocationPicker()
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { nav, site } from '@/data/site'
-import logo from '@/assets/logos/guacado-wordmark.png'
+import logo from '@/assets/logos/guacado-wordmark.webp'
 import AppLink from '@/components/ui/AppLink.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
 
@@ -50,12 +52,12 @@ onBeforeUnmount(() => {
       <div v-if="open" class="scrim" @click.self="emit('close')">
         <div id="drawer" ref="root" class="drawer" role="dialog" aria-modal="true" aria-label="Site menu">
           <div class="drawer__top">
-            <img :src="logo" alt="Guacado Mexican Grill" width="140" height="33" />
+            <img :src="logo" alt="Fresh Guacado Mexican Grill" width="140" height="33" />
             <button ref="closeBtn" class="x" type="button" aria-label="Close menu" @click="emit('close')">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>
-          <BaseButton :href="site.orderUrl" size="lg" block>Order now</BaseButton>
+          <BaseButton size="lg" block @click="emit('close'); picker.show()">Order pickup</BaseButton>
           <nav aria-label="Mobile">
             <AppLink v-for="item in links" :key="item.label" :to="item.to" :href="item.href" @click="emit('close')">
               {{ item.label }}

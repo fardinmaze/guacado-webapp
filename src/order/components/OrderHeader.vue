@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { storeStatus } from '@/order/lib/hours'
 import { useOrder } from '@/order/useOrder'
 import { useBagSheet } from '@/order/useBagSheet'
-import logo from '@/assets/logos/guacado-wordmark-reverse.png'
+import logo from '@/assets/logos/guacado-wordmark-reverse.webp'
 
 // Order-flow header: logo, store chip (tap to change), bag button with a count.
 const order = useOrder()
@@ -14,7 +14,7 @@ const status = computed(() => (order.store.value ? storeStatus(order.store.value
 <template>
   <header class="oh">
     <div class="oh__in">
-      <RouterLink to="/" class="oh__logo" aria-label="Guacado Mexican Grill, back to the main site">
+      <RouterLink to="/" class="oh__logo" aria-label="Fresh Guacado Mexican Grill, back to the main site">
         <img :src="logo" alt="" width="120" height="29" />
       </RouterLink>
 

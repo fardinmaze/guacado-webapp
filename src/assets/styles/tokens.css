@@ -29,6 +29,7 @@
 
   /* Signals */
   --chili: #c24a00;
+  --error: #d92d20; /* missing required choice: red stroke + message */ 
   --salsa: #be1323;
 
   /* On-colors */
@@ -48,7 +49,10 @@
   --r-pill: 999px;
 
   /* Layout */
-  --header-h: 68px;
+  --header-h: 92px; /* taller bar, same type sizes: more space above and below */
+  --strip-h: 96px; /* the rewards strip under the home hero */
+  --util-h: 28px;
+  --r-btn: 4px; /* marketing buttons are square-cornered, Chipotle-style */
   --gut-l: max(16px, env(safe-area-inset-left, 0px));
   --gut-r: max(16px, env(safe-area-inset-right, 0px));
 

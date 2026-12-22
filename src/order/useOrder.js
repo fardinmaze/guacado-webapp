@@ -1,6 +1,6 @@
 import { computed, reactive, watch } from 'vue'
-import { findItem, findStore, isOrderable } from './lib/catalog'
-import { defaultSelection, lineCents, setLevel, togglePick, totals } from './lib/pricing'
+import { findItem, findStore, isOrderable, taxRateFor } from './lib/catalog'
+import { defaultSelection, isStale, lineCents, setLevel, togglePick, totals } from './lib/pricing'
 
 // One persisted store for the guest's store choice, the bag and the meal being built.
 // This is what makes a refresh or the back gesture safe (the #1 bug in the app we analysed).
@@ -12,10 +12,12 @@ function load() {
     return {
       storeSlug: isOrderable(findStore(raw.storeSlug)) ? raw.storeSlug : null,
       lines: (raw.lines ?? []).filter((l) => findItem(l.itemSlug)),
-      draft: raw.draft && findItem(raw.draft.itemSlug) ? raw.draft : null,
+      utensils: !!raw.utensils,
+      // A draft saved under an older menu (renamed or removed options) is dropped, not half-loaded.
+      draft: raw.draft && findItem(raw.draft.itemSlug) && !isStale(findItem(raw.draft.itemSlug), raw.draft.selections) ? raw.draft : null,
     }
   } catch {
-    return { storeSlug: null, lines: [], draft: null }
+    return { storeSlug: null, lines: [], draft: null, utensils: false }
   }
 }
 
@@ -35,7 +37,11 @@ export function useOrder() {
   const store = computed(() => findStore(state.storeSlug))
   const count = computed(() => state.lines.reduce((n, l) => n + l.qty, 0))
   const subtotal = computed(() => state.lines.reduce((sum, l) => sum + lineCents(findItem(l.itemSlug), l), 0))
-  const totalsFor = (tipPct = 0) => totals(subtotal.value, { rate: store.value?.taxRate ?? null, tipPct })
+  // Tax uses the store's confirmed rate, else a sample state rate (flagged as estimated).
+  const totalsFor = (tipPct = 0) => ({
+    ...totals(subtotal.value, { rate: taxRateFor(store.value), tipPct }),
+    taxEstimated: store.value?.taxRate == null,
+  })
 
   const draftItem = computed(() => (state.draft ? findItem(state.draft.itemSlug) : null))
   const draftUnit = computed(() => (draftItem.value ? lineCents(draftItem.value, { selections: state.draft.selections, qty: 1 }) : 0))
@@ -51,8 +57,8 @@ export function useOrder() {
     if (state.draft && state.draft.itemSlug === itemSlug && state.draft.editId === (fromLine?.id ?? null)) return state.draft
     const item = findItem(itemSlug)
     state.draft = fromLine
-      ? { itemSlug, selections: JSON.parse(JSON.stringify(fromLine.selections)), label: fromLine.label, qty: fromLine.qty, editId: fromLine.id }
-      : { itemSlug, selections: defaultSelection(item), label: '', qty: 1, editId: null }
+      ? { itemSlug, selections: JSON.parse(JSON.stringify(fromLine.selections)), label: fromLine.label, qty: fromLine.qty, editId: fromLine.id, extras: [], event: fromLine.event ?? null }
+      : { itemSlug, selections: defaultSelection(item), label: '', qty: item.minPeople ?? 1, editId: null, extras: [], event: null }
     return state.draft
   }
 
@@ -63,24 +69,65 @@ export function useOrder() {
   function level(groupKey, name, lvl) {
     state.draft.selections[groupKey] = setLevel(state.draft.selections[groupKey] ?? [], name, lvl)
   }
-  const setQty = (n) => (state.draft.qty = Math.min(20, Math.max(1, n)))
+  // Sides, drinks and desserts picked on the builder: added to the bag as their own lines.
+  // Each is { slug, selections, qty } (selections hold a choice such as the Jarritos flavor).
+  const extrasOf = () => (state.draft.extras ?? (state.draft.extras = []))
+  function toggleExtra(slug, selections = {}) {
+    const list = extrasOf()
+    const at = list.findIndex((x) => (x.slug ?? x) === slug)
+    if (at >= 0) list.splice(at, 1)
+    else list.push({ slug, selections: JSON.parse(JSON.stringify(selections)), qty: 1 })
+  }
+  function setExtraChoice(slug, groupKey, name) {
+    const x = extrasOf().find((e) => e.slug === slug)
+    if (x) x.selections = { ...x.selections, [groupKey]: [{ name, level: 'regular' }] }
+  }
+  function setExtraQty(slug, n) {
+    const x = extrasOf().find((e) => e.slug === slug)
+    if (x) x.qty = Math.min(20, Math.max(1, n))
+  }
+  const setUtensils = (on) => (state.utensils = !!on)
+  const clear = (groupKey) => (state.draft.selections[groupKey] = [])
+  // Catering is priced per person: qty is the headcount (minimum per package, up to 200).
+  const qtyLimits = (item) => (item?.perPerson ? [item.minPeople ?? 1, 200] : [1, 20])
+  const setQty = (n) => {
+    const [min, max] = qtyLimits(draftItem.value)
+    state.draft.qty = Math.min(max, Math.max(min, n))
+  }
+  const setEvent = (event) => (state.draft.event = event ? { ...event } : null)
   const setLabel = (text) => (state.draft.label = text.slice(0, 30))
   const discardDraft = () => (state.draft = null)
 
   function commitDraft() {
     const d = state.draft
-    const line = { id: d.editId ?? uid(), itemSlug: d.itemSlug, qty: d.qty, label: d.label.trim(), selections: d.selections }
+    const line = { id: d.editId ?? uid(), itemSlug: d.itemSlug, qty: d.qty, label: d.label.trim(), selections: d.selections, ...(d.event ? { event: d.event } : {}) }
     const at = state.lines.findIndex((l) => l.id === line.id)
     if (at >= 0) state.lines.splice(at, 1, line)
     else state.lines.push(line)
+    for (const x of d.extras ?? []) {
+      const slug = x.slug ?? x
+      const sel = x.selections ?? {}
+      if (!findItem(slug)) continue
+      if (Object.keys(sel).length) state.lines.push({ id: uid(), itemSlug: slug, qty: x.qty ?? 1, label: '', selections: sel })
+      else quickAdd(slug, x.qty ?? 1)
+    }
     state.draft = null
     return line
   }
 
-  const quickAdd = (itemSlug) => {
+  const quickAdd = (itemSlug, qty = 1) => {
     const existing = state.lines.find((l) => l.itemSlug === itemSlug && !l.label && !Object.keys(l.selections).length)
-    if (existing) existing.qty = Math.min(20, existing.qty + 1)
-    else state.lines.push({ id: uid(), itemSlug, qty: 1, label: '', selections: {} })
+    if (existing) existing.qty = Math.min(20, existing.qty + qty)
+    else state.lines.push({ id: uid(), itemSlug, qty, label: '', selections: {} })
+  }
+  // Add an item as-is (its default choices plus any `preset` picks), e.g. a family kit or kids meal
+  // from a picker card; leaves any draft alone.
+  const addLine = (itemSlug, label = '', { qty, event, selections } = {}) => {
+    const item = findItem(itemSlug)
+    const preset = Object.fromEntries(Object.entries(item.preset ?? {}).map(([k, names]) => [k, names.map((name) => ({ name, level: 'regular' }))]))
+    const line = { id: uid(), itemSlug, qty: qty ?? item.minPeople ?? 1, label, selections: { ...defaultSelection(item), ...preset, ...(selections ?? {}) }, ...(event ? { event: { ...event } } : {}) }
+    state.lines.push(line)
+    return line
   }
   const removeLine = (id) => (state.lines = state.lines.filter((l) => l.id !== id))
   const duplicateLine = (id) => {
@@ -90,15 +137,16 @@ export function useOrder() {
   const setLineQty = (id, n) => {
     const l = state.lines.find((x) => x.id === id)
     if (!l) return
+    const [min, max] = qtyLimits(findItem(l.itemSlug))
     if (n < 1) removeLine(id)
-    else l.qty = Math.min(20, n)
+    else l.qty = Math.min(max, Math.max(min, n))
   }
   const clearBag = () => (state.lines = [])
 
   return {
     state, store, count, subtotal, totalsFor, draftItem, draftUnit,
-    chooseStore, openDraft, pick, level, setQty, setLabel, discardDraft, commitDraft,
-    quickAdd, removeLine, duplicateLine, setLineQty, clearBag,
+    chooseStore, openDraft, pick, level, clear, toggleExtra, setExtraChoice, setExtraQty, setUtensils, setQty, setEvent, setLabel, discardDraft, commitDraft,
+    quickAdd, addLine, removeLine, duplicateLine, setLineQty, clearBag,
   }
 }
 
@@ -107,4 +155,5 @@ export function __resetOrder() {
   state.storeSlug = null
   state.lines = []
   state.draft = null
+  state.utensils = false
 }

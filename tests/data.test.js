@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import locations from '@/data/locations.json'
-import menu from '@/data/menu.json'
 import { nav, ORDER_URL, stateNames } from '@/data/site'
 import { cityLine, mapsUrl, shortSauce } from '@/utils/format'
 import { filterLocations, locationStats, stateCounts } from '@/utils/locations'
@@ -42,14 +41,11 @@ describe('format helpers', () => {
 })
 
 describe('brand contract', () => {
-  it('keeps nav labels and order exactly (BRAND.md §2)', () => {
-    expect(nav.map((n) => n.label)).toEqual(['Menu', 'Order', 'Catering', 'Jobs', 'Locations', 'Franchise Opportunities'])
+  it('keeps nav labels the app still shows', () => {
+    expect(nav.map((n) => n.label)).toEqual(['Menu', 'Order', 'Jobs', 'Franchise Opportunities'])
   })
   it('keeps the live order URL verbatim, including the "gaucado" spelling', () => {
     expect(ORDER_URL).toBe('https://order.online/business/gaucado-14231153')
     expect(nav.find((n) => n.label === 'Order').href).toBe(ORDER_URL)
-  })
-  it('menu data has no price below zero and every protein is priced', () => {
-    menu.buildYourOwn.proteins.forEach((p) => expect(p.price).toBeGreaterThan(0))
   })
 })

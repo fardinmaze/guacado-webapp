@@ -52,11 +52,11 @@ const eta = computed(() => asapMinutes(12, 0))
   <div v-else-if="!lines.length" class="empty">
     <h1 class="t">Your bag is empty</h1>
     <p>Add something from the menu, then come back to check out.</p>
-    <BaseButton variant="lime" :to="`/order/${store.slug}`">BACK TO MENU</BaseButton>
+    <BaseButton variant="lime" to="/menu">BACK TO MENU</BaseButton>
   </div>
 
   <form v-else class="co" novalidate @submit.prevent>
-    <RouterLink class="back" :to="`/order/${store.slug}`"><span aria-hidden="true">←</span> Menu</RouterLink>
+    <RouterLink class="back" to="/menu"><span aria-hidden="true">←</span> Menu</RouterLink>
     <h1 class="t">Checkout</h1>
 
     <section class="card" aria-labelledby="c-pick">
@@ -104,7 +104,7 @@ const eta = computed(() => asapMinutes(12, 0))
     </section>
 
     <section class="card" aria-labelledby="c-sum">
-      <h2 id="c-sum" class="card__h">Order summary</h2>
+      <h2 id="c-sum" class="card__h">Order summary and price breakdown</h2>
       <ul class="sum">
         <li v-for="x in lines" :key="x.l.id">
           <div>
@@ -115,10 +115,11 @@ const eta = computed(() => asapMinutes(12, 0))
           <span class="p">{{ cents(x.price) }}</span>
         </li>
       </ul>
+      <p class="parts">Napkins &amp; utensils: {{ order.state.utensils ? 'included' : 'not included' }}</p>
       <dl class="tot">
         <div><dt>Subtotal</dt><dd>{{ cents(t.subtotal) }}</dd></div>
         <div v-if="t.taxPending"><dt>Tax</dt><dd class="pend">Confirmed at your restaurant</dd></div>
-        <div v-else><dt>Tax</dt><dd>{{ cents(t.tax) }}</dd></div>
+        <div v-else><dt>{{ t.taxEstimated ? 'Estimated tax' : 'Tax' }}</dt><dd>{{ cents(t.tax) }}</dd></div>
         <div v-if="t.tip"><dt>Tip</dt><dd>{{ cents(t.tip) }}</dd></div>
         <div class="grand"><dt>Total</dt><dd>{{ cents(t.total) }}<span v-if="t.taxPending">+ tax</span></dd></div>
       </dl>
@@ -130,7 +131,7 @@ const eta = computed(() => asapMinutes(12, 0))
       <a :href="site.orderUrl" target="_blank" rel="noopener">Order on DoorDash<span class="sr-only"> (opens in a new tab)</span></a>
     </aside>
 
-    <StickyBar :total="cents(t.total)" :caption="valid ? 'Ready when payment is' : 'Fill in your details'">
+    <StickyBar :caption="valid ? 'Ready when payment is' : 'Fill in your details'">
       <BaseButton variant="lime" disabled>PLACE ORDER</BaseButton>
     </StickyBar>
   </form>

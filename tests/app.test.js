@@ -1,10 +1,8 @@
-import { beforeAll, describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import { createMemoryHistory } from 'vue-router'
 import App from '@/App.vue'
 import { createAppRouter } from '@/router'
-import { ORDER_URL } from '@/data/site'
-import { menuSections } from '@/data/catalog'
 
 beforeAll(() => {
   // jsdom has no matchMedia: report reduced motion so GSAP tweens are skipped.
@@ -26,79 +24,58 @@ async function mountAt(path) {
   return { wrapper, router }
 }
 
-const orderLinks = (wrapper) => wrapper.findAll(`a[href="${ORDER_URL}"]`)
 
 describe('App smoke test', () => {
-  it('home runs the sales funnel in order', async () => {
-    const { wrapper } = await mountAt('/')
-    const ids = [...wrapper.element.querySelectorAll('section[id]')].map((s) => s.id)
-    expect(ids).toEqual(['menu', 'build', 'locations', 'join'])
-    expect(wrapper.find('h1').text()).toContain('Your bowl')
-    expect(wrapper.find('.birria').text()).toContain('Birria tacos')
-    // Bowl clip: hero loop, Burrito Bowl tile, guac upsell, builder preview
-    expect(wrapper.findAll('video')).toHaveLength(4)
-    expect(wrapper.find('#kits').exists()).toBe(true)
-    expect(wrapper.find('#catering').exists()).toBe(true)
+  it('the root opens the order flow (store picker when no store is remembered)', async () => {
+    const { wrapper, router } = await mountAt('/')
+    expect(router.currentRoute.value.path).toBe('/order')
     wrapper.unmount()
   })
 
-  it('puts an order button in the promo bar, header, hero, mobile bar and every menu tile', async () => {
-    const { wrapper } = await mountAt('/')
-    expect(wrapper.find('.promo a').attributes('href')).toBe(ORDER_URL)
-    expect(wrapper.find('.hdr__order').attributes('href')).toBe(ORDER_URL)
-    expect(wrapper.find('.bar__cta').attributes('href')).toBe(ORDER_URL)
-    expect(wrapper.findAll('.tile .tile__order')).toHaveLength(3)
-    expect(orderLinks(wrapper).length).toBeGreaterThan(10)
+  it('location picker: Pickup from opens it; searching by city or ZIP lists restaurants; choosing starts the order', async () => {
+    const { wrapper, router } = await mountAt('/menu')
+    expect(wrapper.find('.act--find').text()).toContain('Choose a location')
+    await wrapper.find('.act--order').trigger('click')
+    await flushPromises()
+    const box = () => document.querySelector('.lp__box')
+    expect(box().querySelector('.lp__tab[aria-selected=true]').textContent).toContain('Pickup')
+    expect(box().querySelector('iframe').getAttribute('src')).toContain('maps.google.com')
+    const input = box().querySelector('input')
+    input.value = 'bronx'
+    input.dispatchEvent(new Event('input'))
+    await flushPromises()
+    expect([...box().querySelectorAll('.lp__addr span')].every((s) => s.textContent.includes('Bronx'))).toBe(true)
+    input.value = '11234'
+    input.dispatchEvent(new Event('input'))
+    await flushPromises()
+    expect(box().querySelector('.lp__addr b').textContent).toBe('5119-A Avenue U') // nearest ZIP first
+    box().querySelector('.lp__go').click()
+    await flushPromises()
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/menu'))
+    expect(document.querySelector('.lp__box')).toBeNull()
     wrapper.unmount()
   })
 
-  it('order ticket updates live: default $12.95, steak + guac = $15.90', async () => {
-    const { wrapper } = await mountAt('/')
-    expect(wrapper.find('.ticket__total strong').text()).toBe('$12.95')
-    const click = async (label) => {
-      await wrapper.findAll('button').find((b) => b.text().startsWith(label)).trigger('click')
-    }
-    await click('Grilled Steak')
-    await click('Add fresh guac')
-    expect(wrapper.find('.ticket__total strong').text()).toBe('$15.90')
-    expect(wrapper.find('.ticket').text()).toContain('Guac')
-    await click('Start over')
-    expect(wrapper.find('.ticket__total strong').text()).toBe('$12.95')
-    wrapper.unmount()
-  })
-
-  it('home shows 6 locations until the guest searches', async () => {
-    const { wrapper } = await mountAt('/')
-    expect(wrapper.findAll('[data-loc]')).toHaveLength(6)
-    await wrapper.find('input[type=search]').setValue('brooklyn')
-    expect(wrapper.findAll('[data-loc]')).toHaveLength(3)
-    wrapper.unmount()
-  })
-
-  it('shows 23 locations, filters by state and shows the empty state', async () => {
-    const { wrapper } = await mountAt('/locations')
-    expect(wrapper.findAll('[data-loc]')).toHaveLength(23)
-    await wrapper.findAll('button').find((b) => b.text().startsWith('Michigan')).trigger('click')
-    expect(wrapper.findAll('[data-loc]')).toHaveLength(1)
-    await wrapper.find('input[type=search]').setValue('zzz')
-    expect(wrapper.find('.empty').exists()).toBe(true)
-    wrapper.unmount()
-  })
-
-  it('menu page has a section per tab, an order button per item and the food advisory', async () => {
+  it('menu page: one row per item (no Order now buttons), then Featured, then Group order', async () => {
     const { wrapper } = await mountAt('/menu')
-    menuSections.forEach((s) => expect(wrapper.find(`section#${s.id}`).exists()).toBe(true))
-    // 3 signature + 3 kits + 2 kids
-    expect(wrapper.findAll('.item .item__order')).toHaveLength(8)
-    expect(wrapper.text()).toContain('Consuming raw or undercooked meats')
+    expect(wrapper.find('h1').text()).toContain('Something delicious')
+    const rows = wrapper.findAll('.cat')
+    expect(rows).toHaveLength(14)
+    rows.forEach((r) => expect(r.attributes('href')).toMatch(/^\/order\?go=/))
+    expect(wrapper.find('.cat__cta').exists()).toBe(false)
+    expect(wrapper.find('video').exists()).toBe(false)
+    const html = wrapper.html()
+    expect(html.indexOf('class="cats"')).toBeLessThan(html.indexOf('Featured'))
+    expect(html.indexOf('Featured')).toBeLessThan(html.indexOf('id="group"'))
+    expect(wrapper.find('#group h2').text()).toBe('Group order')
     wrapper.unmount()
   })
 
   it('sets the document title per route', async () => {
-    const { wrapper, router } = await mountAt('/catering')
-    expect(document.title).toBe('Catering · Guacado Mexican Grill')
-    await router.push('/')
-    expect(document.title).toBe('Guacado Mexican Grill')
+    const { wrapper, router } = await mountAt('/menu')
+    expect(document.title).toBe('Fresh Guacado Menu · Bowls, Tacos, Burritos & More')
+    await router.push('/order?change=1')
+    expect(document.title).toContain('Order pickup')
     wrapper.unmount()
   })
 })

@@ -27,7 +27,8 @@ export function unitCents(item, sel) {
     for (const pick of sel[g.key] ?? []) {
       const opt = optionOf(g, pick.name)
       if (!opt) continue
-      if (g.setsPrice) price = opt.priceCents // absolute price (protein, size)
+      // Absolute price (protein, size). Half and half of two proteins costs the dearer one.
+      if (g.setsPrice) price = (sel[g.key] ?? []).length > 1 ? Math.max(price, opt.priceCents) : opt.priceCents
       else if (!isExtraProteinAddon(g, opt)) add += opt.priceCents
     }
   }
@@ -47,7 +48,9 @@ export function defaultSelection(item) {
   const sel = {}
   for (const g of item.groups ?? []) {
     const picks = g.options.filter((o) => o.isDefault).map((o) => ({ name: o.name, level: 'regular' }))
-    if (!picks.length && g.minSelect > 0 && g.maxSelect === 1) picks.push({ name: g.options[0].name, level: 'regular' })
+    // A required single choice starts on its first option, unless the group asks to start empty
+    // (autoPick: false, e.g. the kids meal protein: "Select a protein or veggie to get started").
+    if (!picks.length && g.minSelect > 0 && g.maxSelect === 1 && g.autoPick !== false) picks.push({ name: g.options[0].name, level: 'regular' })
     sel[g.key] = picks
   }
   return sel
@@ -100,7 +103,8 @@ export function summaryParts(item, sel) {
       .map((p) => {
         const opt = optionOf(g, p.name)
         const lvl = g.allowLevels && p.level && p.level !== 'regular' ? ` (${LEVEL_LABEL[p.level].toLowerCase()})` : ''
-        return `${opt ? p.name : p.name}${lvl}`
+        const half = g.halfAndHalf && picks.length === 2 ? '½ ' : ''
+        return `${half}${p.name}${lvl}`
       })
       .join(', ')
     parts.push(text)
@@ -125,4 +129,62 @@ export function totals(subtotal, { rate = null, tipPct = 0 } = {}) {
   const tax = taxCents(subtotal, rate)
   const tip = tipCents(subtotal, tipPct)
   return { subtotal, tax, tip, total: subtotal + (tax ?? 0) + tip, taxPending: tax === null }
+}
+
+/** Two picks in a half-and-half group (protein, rice) are half portions each. */
+export const isHalf = (g, sel) => !!g.halfAndHalf && (sel[g.key] ?? []).length === 2
+
+/** Running calories for a meal: each pick's `cal` (sample values on the builder) by level;
+ *  half portions count half, and the Extra Protein add-on doubles the protein. */
+const LEVEL_CAL = { light: 0.5, regular: 1, extra: 2, side: 1 }
+export function calories(item, sel) {
+  const doubled = (sel.addons ?? []).some((p) => p.name === 'Extra Protein')
+  let total = 0
+  for (const g of item.groups ?? []) {
+    for (const p of sel[g.key] ?? []) {
+      const opt = optionOf(g, p.name)
+      if (!opt?.cal) continue
+      let lvl = LEVEL_CAL[p.level] ?? 1
+      if (g.key === 'protein' && doubled && p.level !== 'extra') lvl = 2
+      total += Math.round(opt.cal * lvl * (isHalf(g, sel) ? 0.5 : 1))
+    }
+  }
+  return total
+}
+
+/** A saved meal that names options this menu no longer has (e.g. after a menu change). */
+export const isStale = (item, sel) =>
+  Object.entries(sel ?? {}).some(([key, picks]) => {
+    const g = (item.groups ?? []).find((x) => x.key === key)
+    return !g || picks.some((p) => !optionOf(g, p.name))
+  })
+
+/** Line-by-line price breakdown for the bag: [{ label, cents, add }] (cents null = included;
+ *  add = an add-on shown as "+$x").
+ *  Paid picks get their own row; free picks of a group share one row. */
+export function breakdown(item, sel) {
+  const rows = []
+  if (!(item.groups ?? []).length || item.basePriceCents) rows.push({ label: item.perPerson ? `${item.name} (per person)` : item.name, cents: item.basePriceCents ?? 0 })
+  if (!(item.groups ?? []).length && item.kind === 'CATERING' && item.includes) rows.push({ label: item.includes.join(', '), cents: null })
+  for (const g of item.groups ?? []) {
+    const picks = (sel[g.key] ?? []).filter((p) => {
+      const o = optionOf(g, p.name)
+      return o && !isExtraProteinAddon(g, o)
+    })
+    if (!picks.length) continue
+    const half = g.halfAndHalf && picks.length === 2 ? '½ ' : ''
+    const name = (p) => {
+      const lvl = g.allowLevels && p.level && p.level !== 'regular' && !(g.key === 'protein' && p.level === 'extra') ? ` (${LEVEL_LABEL[p.level].toLowerCase()})` : ''
+      return `${half}${p.name}${lvl}`
+    }
+    if (g.setsPrice) {
+      rows.push({ label: picks.map(name).join(', '), cents: Math.max(...picks.map((p) => optionOf(g, p.name).priceCents)) })
+      continue
+    }
+    const free = picks.filter((p) => !optionOf(g, p.name).priceCents)
+    if (free.length) rows.push({ label: free.map(name).join(', '), cents: null })
+    picks.filter((p) => optionOf(g, p.name).priceCents).forEach((p) => rows.push({ label: name(p), cents: optionOf(g, p.name).priceCents, add: true }))
+  }
+  if (hasExtraProtein(item, sel)) rows.push({ label: 'Double protein', cents: EXTRA_PROTEIN_CENTS, add: true })
+  return rows
 }
