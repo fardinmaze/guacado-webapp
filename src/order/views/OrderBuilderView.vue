@@ -412,11 +412,10 @@ async function confirmName(name) {
 .tag.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .tag.on.done .tag__ic { background: var(--lime); border-color: var(--lime); color: var(--on-lime); }
 .tag.err { border-color: var(--error); color: var(--error); }
-/* Phones: no sideways scrolling. The tabs wrap onto a few rows and scroll away with the page. */
+/* Phones: one compact row that scrolls sideways; the selected tab is scrolled fully into view. */
 @media (max-width: 520px) {
-  .tags { position: static; margin: 0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l)); }
-  .tags__row { flex-wrap: wrap; overflow-x: visible; gap: 5px; padding: 8px var(--gut-r) 8px var(--gut-l); }
-  .tag { min-height: 30px; padding: 0 10px 0 6px; gap: 5px; font-size: 12px; }
+  .tags__row { gap: 5px; padding: 8px var(--gut-r) 8px var(--gut-l); scroll-padding: 0 var(--gut-r) 0 var(--gut-l); -webkit-overflow-scrolling: touch; }
+  .tag { flex: none; min-height: 30px; padding: 0 10px 0 6px; gap: 5px; font-size: 12px; }
   .tag__ic { width: 14px; height: 14px; }
   .tag__ic svg { width: 9px; height: 9px; }
 }
@@ -450,4 +449,15 @@ async function confirmName(name) {
 @media (max-width: 520px) { .mbar__k { display: none; } .mbar__add { padding: 0 16px; font-size: 14px; } }
 
 @media (prefers-reduced-motion: reduce) { .tag { transition: none; } }
+
+/* Phones: photo on the left, description on the right (same layout as wider screens, just smaller). */
+@media (max-width: 699px) {
+  .hero:not(.no-img):not(.hero--pick) { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 4px 14px; padding-bottom: 16px; }
+  .hero__img { aspect-ratio: 1; }
+  .hero__img img { width: 100%; height: 100%; }
+  .hero__pre { font-size: 12px; }
+  .hero__t { margin: 3px 0 6px; font-size: clamp(26px, 8vw, 34px); }
+  .hero__d { font-size: 12.5px; line-height: 1.4; }
+  .hero__meta { margin-top: 6px; font-size: 12px; }
+}
 </style>

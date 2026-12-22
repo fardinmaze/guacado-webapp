@@ -159,4 +159,15 @@ async function finish(name) {
 .mbar__add:hover { background: var(--guac); }
 .mbar__add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 520px) { .mbar__k { display: none; } .mbar__add { padding: 0 18px; font-size: 16px; } }
+
+/* Phones: photo on the left, description on the right (same layout as wider screens, just smaller). */
+@media (max-width: 699px) {
+  .hero:not(.no-img):not(.hero--pick) { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 4px 14px; padding-bottom: 16px; }
+  .hero__img { aspect-ratio: 1; }
+  .hero__img img { width: 100%; height: 100%; }
+  .hero__pre { font-size: 12px; }
+  .hero__t { margin: 3px 0 6px; font-size: clamp(26px, 8vw, 34px); }
+  .hero__d { font-size: 12.5px; line-height: 1.4; }
+  .hero__meta { margin-top: 6px; font-size: 12px; }
+}
 </style>
