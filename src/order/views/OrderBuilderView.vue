@@ -401,9 +401,9 @@ async function confirmName(name) {
 
 /* Tags: sticky under the order header; scroll sideways on phones. */
 .tags { position: sticky; top: calc(65px + env(safe-area-inset-top, 0px)); z-index: 30; margin: 0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l)); background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.tags__row { list-style: none; margin: 0; padding: 10px var(--gut-r) 10px var(--gut-l); display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.tags__row { position: relative; list-style: none; margin: 0; padding: 10px var(--gut-r) 10px var(--gut-l); display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .tags__row::-webkit-scrollbar { display: none; }
-.tag { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px 0 10px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 800 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+.tag { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px 0 10px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 800 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
 .tag:hover { border-color: var(--ink); }
 .tag:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tag__ic { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; }

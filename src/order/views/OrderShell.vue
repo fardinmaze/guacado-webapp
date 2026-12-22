@@ -8,8 +8,9 @@ import OrderHeader from '@/order/components/OrderHeader.vue'
 // Routes with meta.wide (the builder's card grid) get a wider column.
 const route = useRoute()
 
-// Scroll down: the top bar (address) slides away and the bottom bar (Add to bag) slides in.
-// Scroll up: the reverse. The state is a class on <html> (nav-down) that the CSS below reads.
+// Scroll down: the top bar (address) slides away; the bottom bar (Add to bag) is there.
+// Scroll up: the top bar comes back and the bottom bar slides away. At the top of the page the
+// top bar shows and the bottom bar stays. State = classes on <html> (nav-down, nav-up) read by the CSS below.
 const root = document.documentElement
 let lastY = window.scrollY
 let ticking = false
@@ -20,16 +21,21 @@ function onScroll() {
     ticking = false
     const y = Math.max(0, window.scrollY)
     const dy = y - lastY
-    if (y < 24) root.classList.remove('nav-down')
-    else if (dy > 6) root.classList.add('nav-down')
-    else if (dy < -6) root.classList.remove('nav-down')
+    if (y < 24) root.classList.remove('nav-down', 'nav-up')
+    else if (dy > 6) {
+      root.classList.add('nav-down')
+      root.classList.remove('nav-up')
+    } else if (dy < -6) {
+      root.classList.remove('nav-down')
+      root.classList.add('nav-up')
+    }
     if (Math.abs(dy) > 6) lastY = y
   })
 }
 onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  root.classList.remove('nav-down')
+  root.classList.remove('nav-down', 'nav-up')
 })
 </script>
 
@@ -52,10 +58,10 @@ onBeforeUnmount(() => {
 
 <style>
 .oh { transition: transform 0.25s ease; }
-.mbar { transform: translateY(100%); transition: transform 0.25s ease; }
+.mbar { transition: transform 0.25s ease; }
 .tags { transition: top 0.25s ease; }
 html.nav-down .oh { transform: translateY(-100%); }
-html.nav-down .mbar { transform: none; }
+html.nav-up .mbar { transform: translateY(100%); }
 html.nav-down .tags { top: env(safe-area-inset-top, 0px) !important; }
 @media (prefers-reduced-motion: reduce) { .oh, .mbar, .tags { transition: none; } }
 </style>
