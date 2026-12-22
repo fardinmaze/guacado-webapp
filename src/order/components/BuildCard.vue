@@ -118,10 +118,10 @@ function onKey(e) {
 .bc__btn {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
-  min-height: 116px;
-  padding: 0 52px 0 0;
+  min-height: 84px;
+  padding: 0 44px 0 0;
   border: 1px solid #d6d1c6;
   background: #fff;
   color: var(--ink);
@@ -135,35 +135,35 @@ function onKey(e) {
 .bc__btn:disabled { opacity: 0.45; cursor: not-allowed; }
 /* Control on the right of the card, e.g. the drink counter */
 .bc__main { position: relative; }
-.bc__main.has-side .bc__btn { padding-right: 112px; }
+.bc__main.has-side .bc__btn { padding-right: 100px; }
 .bc__side { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); }
 /* Options without a photo (e.g. drink flavors): text-only card. */
-.bc__btn:not(:has(.bc__img)) { padding-left: 20px; min-height: 76px; }
+.bc__btn:not(:has(.bc__img)) { padding-left: 14px; min-height: 56px; }
 .bc.locked .bc__btn:disabled { opacity: 1; cursor: default; }
 /* A choice is still missing on this card (set by the page after Add to bag is tapped). */
 .bc.miss { outline: 2px solid var(--error); outline-offset: 5px; border-radius: 4px; }
 .bc.on .bc__btn { border: 2px solid var(--guac); box-shadow: inset 0 0 0 1px var(--guac); }
 
 /* Photo: a fixed slot on the left; the cut-out is scaled up so it bleeds off the card edge. */
-.bc__img { position: relative; flex: none; width: 106px; height: 114px; display: grid; place-items: center; }
+.bc__img { position: relative; flex: none; width: 78px; height: 82px; display: grid; place-items: center; }
 .bc__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.32) translateX(-8%); }
-.bc__no { width: 46px; height: 46px; color: #c8bfb0; }
-.bc__radio { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #c8bfb0; background: #fff; display: grid; place-items: center; color: #fff; }
-.bc__radio svg { width: 20px; height: 20px; }
+.bc__no { width: 34px; height: 34px; color: #c8bfb0; }
+.bc__radio { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #c8bfb0; background: #fff; display: grid; place-items: center; color: #fff; }
+.bc__radio svg { width: 16px; height: 16px; }
 .bc.radio.on .bc__radio { background: var(--guac); border-color: var(--guac); }
 .bc.radio .bc__btn { background: #f1eee7; }
-.bc__badge { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; display: grid; place-items: center; background: var(--guac); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
-.bc__badge svg { width: 20px; height: 20px; }
-.bc__badge.half { background: var(--lime); color: var(--on-lime); font: 900 15px/1 var(--f-display); font-stretch: 85%; letter-spacing: 0.02em; }
+.bc__badge { position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; display: grid; place-items: center; background: var(--guac); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.bc__badge svg { width: 16px; height: 16px; }
+.bc__badge.half { background: var(--lime); color: var(--on-lime); font: 900 12px/1 var(--f-display); font-stretch: 85%; letter-spacing: 0.02em; }
 
-.bc__txt { display: grid; gap: 3px; min-width: 0; padding: 12px 0; }
-.bc__name { font: 900 19px/1.05 var(--f-display); font-stretch: 78%; text-transform: uppercase; letter-spacing: 0.01em; }
-.bc__note { font-size: 13px; color: var(--ink-muted); }
-.bc__tag { justify-self: start; padding: 3px 8px; border-radius: 999px; background: var(--guac); color: #fff; font: 800 11px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.06em; }
-.bc__meta { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--ink-muted); }
+.bc__txt { display: grid; gap: 2px; min-width: 0; padding: 8px 0; }
+.bc__name { font: 900 15px/1.05 var(--f-display); font-stretch: 78%; text-transform: uppercase; letter-spacing: 0.01em; }
+.bc__note { font-size: 12px; color: var(--ink-muted); }
+.bc__tag { justify-self: start; padding: 2px 7px; border-radius: 999px; background: var(--guac); color: #fff; font: 800 10px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.06em; }
+.bc__meta { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 1px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
 
 /* ⋮ button, right edge */
-.bc__more { position: absolute; top: 50%; right: 6px; width: 40px; height: 44px; margin-top: -22px; border: 0; background: none; color: #aaa294; display: grid; place-items: center; cursor: pointer; border-radius: 6px; }
+.bc__more { position: absolute; top: 50%; right: 6px; width: 36px; height: 44px; margin-top: -22px; border: 0; background: none; color: #aaa294; display: grid; place-items: center; cursor: pointer; border-radius: 6px; }
 .bc__more svg { width: 20px; height: 20px; fill: currentColor; }
 .bc__more:hover { color: var(--ink); }
 .bc__more:focus-visible { outline: 3px solid var(--focus); outline-offset: -2px; }

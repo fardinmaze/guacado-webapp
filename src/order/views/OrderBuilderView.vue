@@ -164,6 +164,11 @@ watch(active, async (key) => {
   const tag = row?.querySelector(`[data-key="${key}"]`)
   if (row && tag && row.scrollTo) row.scrollTo({ left: tag.offsetLeft - (row.clientWidth - tag.offsetWidth) / 2, behavior: 'smooth' })
 })
+// Floating "next" button: glides to the section after the one on screen.
+const nextSection = computed(() => SECTIONS[SECTIONS.findIndex((x) => x.key === active.value) + 1] ?? null)
+function goNext() {
+  if (nextSection.value) jump(nextSection.value.key)
+}
 let spy
 function watchSections() {
   spy?.disconnect()
@@ -361,6 +366,9 @@ async function confirmName(name) {
 
       <!-- Bottom bar, chipotle.com style: YOUR MEAL + meal name, price, ADD TO BAG. -->
       <div class="mbar">
+        <button v-if="nextSection" type="button" class="mnext" aria-label="Next section" @click="goNext">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 5 6 6 6-6" /><path d="m6 13 6 6 6-6" /></svg>
+        </button>
         <div class="mbar__in">
           <div class="mbar__meal">
             <span class="mbar__k">Your meal</span>
@@ -377,19 +385,19 @@ async function confirmName(name) {
 
 <style scoped>
 .bd { max-width: 840px; margin: 0 auto; }
-.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); text-decoration: none; font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; }
-.back span { font-size: 24px; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--ink); text-decoration: none; font: 900 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; }
+.back span { font-size: 20px; }
 
 /* Hero: photo left, "BUILD YOUR" + big base name + description right, rule underneath. */
-.hero { display: grid; gap: 12px 40px; align-items: center; padding: 16px 0 32px; border-bottom: 1px solid #d6d1c6; }
+.hero { display: grid; gap: 12px 40px; align-items: center; padding: 8px 0 20px; border-bottom: 1px solid #d6d1c6; }
 @media (min-width: 700px) { .hero { grid-template-columns: minmax(0, 320px) 1fr; } .hero--pick { grid-template-columns: 1fr; } }
 .hero__img { display: grid; place-items: center; }
-.hero__img img { width: min(100%, 320px); height: auto; aspect-ratio: 1; object-fit: contain; }
-.hero__pre { font: 500 18px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink-muted); }
-.hero__t { margin: 6px 0 14px; font: 900 clamp(44px, 7vw, 64px)/0.92 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
-.hero__d { max-width: 46ch; font-size: 15px; line-height: 1.55; }
-.hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--ink-muted); }
-.hero__change { min-height: 40px; padding: 0; border: 0; background: none; color: var(--accent-text); font: 900 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.hero__img img { width: min(100%, 200px); height: 140px; object-fit: contain; }
+.hero__pre { font: 500 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink-muted); }
+.hero__t { margin: 4px 0 8px; font: 900 clamp(34px, 6vw, 48px)/0.92 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
+.hero__d { max-width: 46ch; font-size: 13px; line-height: 1.45; }
+.hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+.hero__change { min-height: 32px; padding: 0; border: 0; background: none; color: var(--accent-text); font: 900 12px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 /* Tags: sticky under the order header; scroll sideways on phones. */
 .tags { position: sticky; top: calc(65px + env(safe-area-inset-top, 0px)); z-index: 30; margin: 0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l)); background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
@@ -407,34 +415,39 @@ async function confirmName(name) {
 /* Phones: no sideways scrolling. The tabs wrap onto a few rows and scroll away with the page. */
 @media (max-width: 520px) {
   .tags { position: static; margin: 0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l)); }
-  .tags__row { flex-wrap: wrap; overflow-x: visible; gap: 6px; padding: 10px var(--gut-r) 10px var(--gut-l); }
-  .tag { min-height: 36px; padding: 0 12px 0 8px; font-size: 13px; }
+  .tags__row { flex-wrap: wrap; overflow-x: visible; gap: 5px; padding: 8px var(--gut-r) 8px var(--gut-l); }
+  .tag { min-height: 30px; padding: 0 10px 0 6px; gap: 5px; font-size: 12px; }
+  .tag__ic { width: 14px; height: 14px; }
+  .tag__ic svg { width: 9px; height: 9px; }
 }
 
 /* Portions */
-.sec { padding: 36px 0 12px; }
-.sec__head { margin-bottom: 18px; }
-.sec__t { font: 900 clamp(28px, 4vw, 34px)/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
-.sec__sub { margin-top: 10px; font-size: 14px; color: var(--ink-muted); }
+.sec { padding: 22px 0 8px; }
+.sec__head { margin-bottom: 10px; }
+.sec__t { font: 900 clamp(22px, 4vw, 28px)/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.sec__sub { margin-top: 6px; font-size: 13px; color: var(--ink-muted); }
 .sec__err { margin: -6px 0 14px; font-weight: 700; color: var(--error); }
 .sec__hint { margin-top: 10px; font-size: 13px; color: var(--ink-muted); }
-.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 /* A required choice that was skipped: red stroke around its options (shown after Add to bag is tapped). */
 .grid.miss { outline: 2px solid var(--error); outline-offset: 8px; border-radius: 4px; }
 @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 699px) { .grid { gap: 12px; } }
+@media (max-width: 699px) { .grid { gap: 8px; } }
 
 
 /* Bottom bar */
 .mbar { position: fixed; inset: auto 0 0; z-index: 40; background: #f1f0ee; border-top: 1px solid #dedad2; padding-bottom: env(safe-area-inset-bottom, 0px); }
-.mbar__in { display: flex; align-items: center; gap: 12px 24px; max-width: 1200px; margin: 0 auto; padding: 14px var(--gut-r) 14px var(--gut-l); }
+.mbar__in { display: flex; align-items: center; gap: 12px 24px; max-width: 1200px; margin: 0 auto; padding: 10px var(--gut-r) 10px var(--gut-l); }
+.mnext { position: absolute; left: 50%; top: -52px; transform: translateX(-50%); width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ink); color: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / 0.3); cursor: pointer; }
+.mnext:hover { background: var(--guac); }
+.mnext:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .mbar__meal { display: grid; gap: 6px; min-width: 0; flex: 1; }
 .mbar__k { font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.03em; }
-.mbar__name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mbar__add { flex: none; min-height: 50px; padding: 0 clamp(22px, 5vw, 72px); border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 900 18px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.mbar__name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mbar__add { flex: none; min-height: 42px; padding: 0 clamp(20px, 4vw, 56px); border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 900 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .mbar__add:hover { background: var(--guac); }
 .mbar__add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-@media (max-width: 520px) { .mbar__k { display: none; } .mbar__add { padding: 0 18px; font-size: 16px; } }
+@media (max-width: 520px) { .mbar__k { display: none; } .mbar__add { padding: 0 16px; font-size: 14px; } }
 
 @media (prefers-reduced-motion: reduce) { .tag { transition: none; } }
 </style>
