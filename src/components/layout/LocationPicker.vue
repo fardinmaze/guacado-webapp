@@ -95,7 +95,7 @@ onBeforeUnmount(() => {
                   <span v-if="s.open" class="lp__open">Open daily · 10:30am–3am</span>
                   <span v-else class="lp__soon">Coming soon</span>
                 </button>
-                <button v-if="s.open" type="button" class="lp__go" @click="choose(s)">Order here<span class="sr-only"> at {{ s.address }}</span></button>
+                <button v-if="s.open" type="button" class="lp__go" @click="choose(s)">Pick up here<span class="sr-only"> at {{ s.address }}</span></button>
               </li>
             </ul>
             <p v-if="!results.length" class="lp__empty">No restaurants match "{{ query }}". Try a city, state (like NY) or ZIP.</p>
@@ -151,4 +151,20 @@ onBeforeUnmount(() => {
 .lp__del { display: grid; gap: 16px; padding: 12px 0; font-size: 15px; line-height: 1.5; }
 .lp__map { background: var(--surface); }
 .lp__map iframe { width: 100%; height: 100%; border: 0; display: block; }
+.lp__go, .lp__go--wide { border-radius: var(--r-pill); background: var(--deep); }
+.lp__tabs { align-self: center; gap: 0; border: 1.5px solid var(--deep); border-radius: var(--r-pill); overflow: hidden; }
+.lp__tab { justify-content: center; min-width: 118px; padding: 9px 12px; border: 0; color: var(--deep); font-size: 14px; }
+.lp__tab svg { display: none; }
+.lp__tab[aria-selected='true'] { background: var(--deep); color: #fff; }
+.lp__search input { border: 0; border-radius: 12px; background: #efedea; }
+/* Phones: full-screen map with the search in a bottom sheet. */
+@media (max-width: 819px) {
+  .lp__box { position: relative; display: flex; flex-direction: column; }
+  .lp__map { order: -1; flex: 1; min-height: 160px; }
+  .lp__side { flex: none; max-height: 62%; margin-top: -20px; padding: 10px 16px 0; border-radius: 24px 24px 0 0; background: #fff; box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, 0.3); z-index: 1; }
+  .lp__side::before { content: ''; align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #c9c6c0; }
+  .lp__top { position: static; }
+  .lp__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lp__x { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 12px; border: 0; box-shadow: var(--shadow-float); }
+}
 </style>

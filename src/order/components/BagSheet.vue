@@ -6,6 +6,7 @@ import { breakdown, cents, lineCents } from '@/order/lib/pricing'
 import { useOrder } from '@/order/useOrder'
 import { useBagSheet } from '@/order/useBagSheet'
 import { promoLinks } from '@/data/site'
+import badge from '@/assets/logos/guacado-badge.webp'
 
 // Bag drawer (slides in from the right; full width on phones). Per meal: its name, the full
 // breakdown with prices, quantity and icon buttons (edit / duplicate / remove). Then napkins &
@@ -91,6 +92,10 @@ function edit(v) {
       : { path: `/order/${slug}/item/${v.item.slug}`, query: { edit: v.line.id } }
   router.push(to)
 }
+function orderNow() {
+  hide()
+  router.push('/menu')
+}
 function checkout() {
   hide()
   router.push('/order/checkout')
@@ -113,9 +118,10 @@ function checkout() {
           </header>
 
           <div v-if="!lines.length" class="empty">
+            <img :src="badge" alt="" width="150" />
             <p class="empty__t">Your bag is empty.</p>
-            <p>Pick something from the menu and it will wait here, even if you refresh.</p>
-            <button type="button" class="cta" @click="hide">Back to menu</button>
+            <p>It's lonely in here.</p>
+            <button type="button" class="pill" @click="orderNow">Order now</button>
           </div>
 
           <div v-else class="body">
@@ -210,7 +216,7 @@ function checkout() {
 .x svg { width: 20px; height: 20px; }
 .x:focus-visible, .ic:focus-visible, .cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.empty { padding: 48px var(--gut-l); display: grid; gap: 12px; justify-items: start; color: var(--ink-muted); }
+.empty { flex: 1; padding: 24px var(--gut-l) 64px; display: grid; gap: 14px; justify-items: center; align-content: center; text-align: center; color: var(--ink); }
 .empty__t { font: 900 26px/1.1 var(--f-display); font-stretch: 74%; color: var(--ink); text-transform: uppercase; }
 
 .body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px var(--gut-r) 20px var(--gut-l); }
@@ -261,7 +267,6 @@ function checkout() {
 .rw__learn { color: #fff; font: 800 12px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.1em; text-underline-offset: 4px; }
 
 .sheet__foot { padding: 14px var(--gut-r) calc(14px + env(safe-area-inset-bottom, 0px)) var(--gut-l); border-top: 1px solid var(--line); background: #fff; }
-.cta { width: 100%; min-height: 52px; border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 900 18px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.cta { width: 100%; min-height: 52px; border: 0; border-radius: var(--r-pill); background: var(--deep); color: #fff; font: 900 18px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .cta:hover { background: var(--guac); }
-.empty .cta { width: auto; padding: 0 24px; }
 </style>

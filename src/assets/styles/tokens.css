@@ -52,6 +52,10 @@
   --header-h: 92px; /* taller bar, same type sizes: more space above and below */
   --strip-h: 96px; /* the rewards strip under the home hero */
   --util-h: 28px;
+  --app-top-h: 68px;
+  --app-nav-h: 78px;
+  --deep: #103524; /* app headings and pill buttons */
+  --shadow-float: 0 1px 3px rgba(20, 35, 27, 0.1), 0 6px 20px -8px rgba(20, 35, 27, 0.28);
   --r-btn: 4px; /* marketing buttons are square-cornered, Chipotle-style */
   --gut-l: max(16px, env(safe-area-inset-left, 0px));
   --gut-r: max(16px, env(safe-area-inset-right, 0px));

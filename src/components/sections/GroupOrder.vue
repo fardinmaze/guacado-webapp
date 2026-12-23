@@ -17,7 +17,7 @@ const groupOrderImg = '/media/catering/group-order.webp'
 
 <style scoped>
 .crowd { padding: clamp(32px, 5vw, 64px) 16px; display: grid; justify-items: center; }
-.cc { --pad: clamp(22px, 3vw, 34px); width: 100%; max-width: 520px; padding: var(--pad); overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: var(--surface); color: var(--ink); }
+.cc { scroll-margin-top: calc(var(--app-top-h) + 8px); --pad: clamp(22px, 3vw, 34px); width: 100%; max-width: 520px; padding: var(--pad); overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: var(--surface); color: var(--ink); }
 /* Photo across the full card width, flush with the card's top and sides. */
 .cc__media { position: relative; display: block; width: calc(100% + 2 * var(--pad)); margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 6px; height: clamp(180px, 24vw, 250px); }
 .cc__media img { display: block; width: 100%; height: 100%; object-fit: cover; }

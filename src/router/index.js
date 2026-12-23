@@ -11,8 +11,13 @@ const stats = locationStats(locationList)
 // Menu, Catering and Locations get their own routes; Order, Jobs and Franchise stay
 // external (see src/data/site.js).
 export const routes = [
-  // Order-flow app: the root opens ordering (store picker, or the menu once a store is remembered).
-  { path: '/', redirect: '/order' },
+  { path: '/', name: 'home', component: () => import('@/views/HomeView.vue'), meta: { title: BRAND } },
+  { path: '/reorder', name: 'reorder', component: () => import('@/views/ReorderView.vue'), meta: { title: `Reorder · ${BRAND}` } },
+  { path: '/rewards', name: 'rewards', component: () => import('@/views/RewardsView.vue'), meta: { title: `Rewards · ${BRAND}` } },
+  { path: '/scan', name: 'scan', component: () => import('@/views/ScanView.vue'), meta: { title: `Scan · ${BRAND}` } },
+  { path: '/featured', name: 'featured', component: () => import('@/views/FeaturedView.vue'), meta: { title: `Featured · ${BRAND}` } },
+  { path: '/group', name: 'group', component: () => import('@/views/GroupView.vue'), meta: { title: `Group order · ${BRAND}` } },
+  { path: '/account', name: 'account', component: () => import('@/views/AccountView.vue'), meta: { title: `Your account · ${BRAND}` } },
   { path: '/menu', name: 'menu', component: () => import('@/views/MenuView.vue'), meta: { title: 'Fresh Guacado Menu · Bowls, Tacos, Burritos & More', description: `Explore Fresh Guacado's menu of bowls, tacos, burritos, family kits, sides and drinks. Build your own and order pickup.` } },
   {
     // Mobile-first pickup ordering. Own shell (no marketing header/footer): meta.order hides them in App.vue.
@@ -60,8 +65,8 @@ export function createAppRouter(history = createWebHistory()) {
       if (from.matched.length && to.path === from.path && to.hash === from.hash) return false
       // The builder scrolls itself to ?step (e.g. after a refresh); don't jump back to the top.
       if (to.name === 'order-build' && to.query.step) return false
-      // Header is 68px; the menu page adds a 56px sticky tab bar.
-      if (to.hash) return { el: to.hash, top: to.path === '/menu' ? 132 : 76, behavior: 'smooth' }
+      // Clear the sticky top bar.
+      if (to.hash) return { el: to.hash, top: 76, behavior: 'smooth' }
       return { top: 0, behavior: 'instant' }
     },
   })

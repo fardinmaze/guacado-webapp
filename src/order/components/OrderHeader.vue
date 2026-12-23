@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { storeStatus } from '@/order/lib/hours'
 import { useOrder } from '@/order/useOrder'
 import { useBagSheet } from '@/order/useBagSheet'
-import logo from '@/assets/logos/guacado-wordmark-reverse.webp'
+import logo from '@/assets/logos/guacado-wordmark.webp'
 
 // Order-flow header: logo, store chip (tap to change), bag button with a count.
 const order = useOrder()
@@ -42,7 +42,7 @@ const status = computed(() => (order.store.value ? storeStatus(order.store.value
 .chip--none { color: var(--ink-muted); font-weight: 700; place-content: center; }
 .chip__where { font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chip__st { font-size: 12px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.chip__st.open { color: var(--lime); }
+.chip__st.open { color: var(--guac); }
 .chip__st.closed { color: var(--chili); }
 .bag { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .bag svg { width: 24px; height: 24px; }
