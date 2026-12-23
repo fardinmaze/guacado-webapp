@@ -13,11 +13,12 @@ function load() {
       storeSlug: isOrderable(findStore(raw.storeSlug)) ? raw.storeSlug : null,
       lines: (raw.lines ?? []).filter((l) => findItem(l.itemSlug)),
       utensils: !!raw.utensils,
+      guestName: typeof raw.guestName === 'string' ? raw.guestName : '',
       // A draft saved under an older menu (renamed or removed options) is dropped, not half-loaded.
       draft: raw.draft && findItem(raw.draft.itemSlug) && !isStale(findItem(raw.draft.itemSlug), raw.draft.selections) ? raw.draft : null,
     }
   } catch {
-    return { storeSlug: null, lines: [], draft: null, utensils: false }
+    return { storeSlug: null, lines: [], draft: null, utensils: false, guestName: '' }
   }
 }
 
@@ -143,8 +144,14 @@ export function useOrder() {
   }
   const clearBag = () => (state.lines = [])
 
+  // There are no accounts yet, so the bag is named from the checkout Name field.
+  const bagTitle = computed(() => {
+    const first = state.guestName.trim().split(/\s+/)[0]
+    return first ? `${first}’s bag` : 'Your bag'
+  })
+
   return {
-    state, store, count, subtotal, totalsFor, draftItem, draftUnit,
+    bagTitle, state, store, count, subtotal, totalsFor, draftItem, draftUnit,
     chooseStore, openDraft, pick, level, clear, toggleExtra, setExtraChoice, setExtraQty, setUtensils, setQty, setEvent, setLabel, discardDraft, commitDraft,
     quickAdd, addLine, removeLine, duplicateLine, setLineQty, clearBag,
   }
@@ -156,4 +163,5 @@ export function __resetOrder() {
   state.lines = []
   state.draft = null
   state.utensils = false
+  state.guestName = ''
 }

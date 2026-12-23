@@ -109,7 +109,7 @@ function checkout() {
         <div ref="root" class="sheet" role="dialog" aria-modal="true" aria-labelledby="bag-title">
           <header class="sheet__top">
             <div>
-              <h2 id="bag-title">Your bag</h2>
+              <h2 id="bag-title">{{ order.bagTitle.value }}</h2>
               <p v-if="store" class="where">Pickup from {{ store.address }}, {{ store.city }}</p>
             </div>
             <button ref="closeBtn" type="button" class="x" aria-label="Close bag" @click="hide">
@@ -210,21 +210,21 @@ function checkout() {
 @media (prefers-reduced-motion: reduce) { .drawer-enter-active .sheet, .drawer-leave-active .sheet { transition: none; } }
 
 .sheet__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px var(--gut-r) 14px var(--gut-l); border-bottom: 1px solid var(--line); }
-.sheet__top h2 { font: 900 30px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.sheet__top h2 { font: 500 32px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
 .where { margin-top: 6px; font-size: 13px; color: var(--ink-muted); }
 .x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .x svg { width: 20px; height: 20px; }
 .x:focus-visible, .ic:focus-visible, .cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .empty { flex: 1; padding: 24px var(--gut-l) 64px; display: grid; gap: 14px; justify-items: center; align-content: center; text-align: center; color: var(--ink); }
-.empty__t { font: 900 26px/1.1 var(--f-display); font-stretch: 74%; color: var(--ink); text-transform: uppercase; }
+.empty__t { font: 600 24px/1.1 var(--f-display); font-stretch: 74%; color: var(--ink); text-transform: uppercase; }
 
 .body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px var(--gut-r) 20px var(--gut-l); }
 .lines { list-style: none; margin: 0; padding: 0; }
 .line { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
 .line__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.line__name { font: 900 22px/1.05 var(--f-display); font-stretch: 76%; text-transform: uppercase; }
-.line__sub { margin-top: 3px; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+.line__name { font: 600 20px/1.05 var(--f-display); font-stretch: 76%; text-transform: uppercase; }
+.line__sub { margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
 .icons { display: flex; gap: 2px; flex: none; }
 .ic { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -233,14 +233,14 @@ function checkout() {
 .rows { display: grid; gap: 4px; margin: 0; }
 .row { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
 .row dt { color: var(--ink-muted); }
-.row dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.row dd { margin: 0; font-weight: 600; white-space: nowrap; }
 .line__foot { display: flex; align-items: center; justify-content: space-between; }
 .step { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; }
-.step button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font: 700 20px/1 var(--f-body); cursor: pointer; border-radius: 50%; }
-.step span { min-width: 26px; padding: 0 4px; text-align: center; font-weight: 800; }
-.step small { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.step button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font: 600 20px/1 var(--f-body); cursor: pointer; border-radius: 50%; }
+.step span { min-width: 26px; padding: 0 4px; text-align: center; font-weight: 600; }
+.step small { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
 .step button:disabled { opacity: 0.35; cursor: not-allowed; }
-.line__total { font: 900 20px/1 var(--f-display); font-stretch: 80%; }
+.line__total { font: 600 20px/1 var(--f-display); font-stretch: 80%; }
 
 .ut { position: relative; display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .ut input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -254,19 +254,19 @@ function checkout() {
 
 .tot { margin: 18px 0 0; display: grid; gap: 6px; }
 .tot div { display: flex; justify-content: space-between; font-size: 14px; }
-.tot dd { margin: 0; font-weight: 700; }
-.tot .grand { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line); font: 900 22px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; }
+.tot dd { margin: 0; font-weight: 600; }
+.tot .grand { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line); font: 600 20px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; }
 
 .rw { margin-top: 20px; padding: 18px 18px 20px; border-radius: 10px; background: var(--guac); color: #fff; }
-.rw__k { font: 800 12px/1 var(--f-display); font-stretch: 80%; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
-.rw__t { margin: 6px 0 6px; font: 900 30px/1 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
+.rw__k { font: 600 12px/1 var(--f-display); font-stretch: 80%; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
+.rw__t { margin: 6px 0 6px; font: 600 24px/1 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
 .rw__d { font-size: 13.5px; color: rgba(255, 255, 255, 0.88); }
 .rw__act { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
-.rw__join { background: var(--lime); color: var(--on-lime); padding: 11px 20px; border-radius: 3px; text-decoration: none; font: 900 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; }
+.rw__join { background: var(--lime); color: var(--on-lime); padding: 11px 20px; border-radius: 3px; text-decoration: none; font: 600 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; }
 .rw__join:hover { background: #fff; color: var(--guac); }
-.rw__learn { color: #fff; font: 800 12px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.1em; text-underline-offset: 4px; }
+.rw__learn { color: #fff; font: 600 12px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.1em; text-underline-offset: 4px; }
 
 .sheet__foot { padding: 14px var(--gut-r) calc(14px + env(safe-area-inset-bottom, 0px)) var(--gut-l); border-top: 1px solid var(--line); background: #fff; }
-.cta { width: 100%; min-height: 52px; border: 0; border-radius: var(--r-pill); background: var(--deep); color: #fff; font: 900 18px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.cta { width: 100%; min-height: 52px; border: 0; border-radius: var(--r-pill); background: var(--deep); color: #fff; font: 600 18px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .cta:hover { background: var(--guac); }
 </style>

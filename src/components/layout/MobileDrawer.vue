@@ -95,10 +95,10 @@ nav a {
   justify-content: space-between;
   align-items: center;
   font-family: var(--f-display);
-  font-weight: 900;
+  font-weight: 600;
   font-stretch: 72%;
   text-transform: uppercase;
-  font-size: 26px;
+  font-size: 24px;
   text-decoration: none;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);

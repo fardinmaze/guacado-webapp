@@ -58,14 +58,14 @@ function submit() {
 <style scoped>
 .nm { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.55); }
 .nm__box { width: min(100%, 440px); padding: 28px 24px 22px; background: #fff; border-radius: 6px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.5); }
-.nm__t { font: 900 30px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.nm__t { font: 600 24px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
 .nm__d { margin: 10px 0 18px; font-size: 14px; color: var(--ink-muted); }
-.nm__f input { width: 100%; min-height: 52px; padding: 0 14px; border: 1.5px solid #c8bfb0; border-radius: 4px; font: 600 17px var(--f-body); color: var(--ink); }
+.nm__f input { width: 100%; min-height: 52px; padding: 0 14px; border: 1.5px solid #c8bfb0; border-radius: 4px; font: 600 16px var(--f-body); color: var(--ink); }
 .nm__f input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .nm__f input[aria-invalid='true'] { border-color: var(--chili); }
-.nm__e { min-height: 20px; margin: 6px 0 4px; font-size: 13px; font-weight: 700; color: var(--chili); }
+.nm__e { min-height: 20px; margin: 6px 0 4px; font-size: 13px; font-weight: 600; color: var(--chili); }
 .nm__act { display: flex; justify-content: flex-end; gap: 10px; }
-.nm__cancel, .nm__ok { min-height: 48px; padding: 0 20px; border-radius: 3px; font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.nm__cancel, .nm__ok { min-height: 48px; padding: 0 20px; border-radius: 3px; font: 600 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .nm__cancel { border: 1.5px solid #c8bfb0; background: #fff; color: var(--ink); }
 .nm__ok { border: 0; background: var(--ink); color: #fff; }
 .nm__ok:hover { background: var(--guac); }

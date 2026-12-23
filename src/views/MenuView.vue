@@ -26,5 +26,5 @@ const bag = useBagSheet()
 
 <style scoped>
 .adv { max-width: 560px; margin: 0 auto; padding: 8px var(--gut-r) 80px var(--gut-l); font-size: 12px; color: var(--ink-muted); }
-.find { position: fixed; z-index: 44; left: 50%; translate: -50% 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: min(calc(100% - 32px), 420px); min-height: 46px; border: 0; border-radius: var(--r-pill); background: var(--deep); color: #fff; box-shadow: var(--shadow-lift); font: 800 14px/1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
+.find { position: fixed; z-index: 44; left: 50%; translate: -50% 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: min(calc(100% - 32px), 420px); min-height: 46px; border: 0; border-radius: var(--r-pill); background: var(--deep); color: #fff; box-shadow: var(--shadow-lift); font: 600 14px/1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
 </style>

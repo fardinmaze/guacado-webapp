@@ -170,8 +170,8 @@ function add(d) {
 <style scoped>
 /* Same tone as the Kids / Family Kit pages. Drink photos are cut-outs on a warm panel. */
 .dk { max-width: 980px; margin: 0 auto; padding-bottom: 40px; }
-.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); text-decoration: none; font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; }
-.back span { font-size: 24px; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); text-decoration: none; font: 600 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; }
+.back span { font-size: 20px; }
 
 .hero { display: grid; gap: 16px 40px; align-items: center; padding: 16px 0 32px; border-bottom: 1px solid #d6d1c6; }
 @media (min-width: 700px) { .hero { grid-template-columns: minmax(0, 400px) 1fr; } }
@@ -185,10 +185,10 @@ function add(d) {
 .hero__img--desserts img { height: 86%; margin: 0 -7%; }
 .hero__img--sides img:nth-child(2), .hero__img--desserts img:nth-child(2) { position: relative; z-index: 1; transform: translateY(14%); }
 .hero__pre { font: 500 18px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink-muted); }
-.hero__t { margin: 6px 0 14px; font: 900 clamp(40px, 6.5vw, 60px)/0.92 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
-.hero__d { max-width: 46ch; font-size: 15px; line-height: 1.55; }
+.hero__t { margin: 6px 0 14px; font: 500 32px/0.92 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
+.hero__d { max-width: 46ch; font-size: 14px; line-height: 1.55; }
 
-.shelf__t { margin: 40px 0 -12px; font: 900 clamp(26px, 4vw, 32px)/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.shelf__t { margin: 40px 0 -12px; font: 600 24px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
 .grid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 760px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 519px) { .grid { gap: 12px; } }
@@ -200,17 +200,17 @@ function add(d) {
 .dc__img.is-empty img { inset: 25%; width: 50%; height: 50%; opacity: 0.5; filter: none; }
 .dc__body { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 14px 16px 16px; }
 .dc__tag-slot { min-height: 20px; }
-.dc__tag { display: inline-block; padding: 3px 8px; border-radius: 3px; background: var(--guac); color: #fff; font: 900 11px/1.2 var(--f-display); font-stretch: 82%; text-transform: uppercase; letter-spacing: 0.06em; }
-.dc__name { font: 900 20px/1.05 var(--f-display); font-stretch: 76%; text-transform: uppercase; }
-.dc__price { font-size: 16px; font-weight: 800; }
+.dc__tag { display: inline-block; padding: 3px 8px; border-radius: 3px; background: var(--guac); color: #fff; font: 600 11px/1.2 var(--f-display); font-stretch: 82%; text-transform: uppercase; letter-spacing: 0.06em; }
+.dc__name { font: 600 20px/1.05 var(--f-display); font-stretch: 76%; text-transform: uppercase; }
+.dc__price { font-size: 15px; font-weight: 600; }
 .dc__text { margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--ink-muted); }
 .dc__pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; border: 0; min-width: 0; }
-.chip { min-height: 36px; padding: 0 12px; border: 1.5px solid #cfc9bc; border-radius: 999px; background: #fff; color: var(--ink); font: 700 13px/1 var(--f-body); cursor: pointer; }
+.chip { min-height: 36px; padding: 0 12px; border: 1.5px solid #cfc9bc; border-radius: 999px; background: #fff; color: var(--ink); font: 600 13px/1 var(--f-body); cursor: pointer; }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed='true'] { border-color: var(--guac); background: var(--guac); color: #fff; }
-.dc__err { font-size: 13px; font-weight: 700; color: var(--error); }
+.dc__err { font-size: 13px; font-weight: 600; color: var(--error); }
 /* margin-top: auto keeps every ADD button on the same line across a row */
-.dc__add { display: grid; place-items: center; min-height: 44px; margin-top: auto; border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 900 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+.dc__add { display: grid; place-items: center; min-height: 44px; margin-top: auto; border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 600 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
 .dc__body > :nth-last-child(2) { margin-bottom: 14px; }
 .dc__add:hover { background: var(--guac); }
 .dc__add--alt { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); text-decoration: none; }
@@ -219,7 +219,7 @@ function add(d) {
 .chip:focus-visible, .dc__add:focus-visible, .back:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 519px) {
   .dc__body { padding: 10px 10px 12px; }
-  .dc__name { font-size: 17px; }
+  .dc__name { font-size: 16px; }
   .dc__text { display: none; }
   .chip { min-height: 34px; padding: 0 10px; font-size: 12px; }
 }

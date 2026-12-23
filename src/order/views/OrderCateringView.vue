@@ -252,26 +252,26 @@ async function confirmName(name) {
 
 <style scoped>
 .co { max-width: 840px; margin: 0 auto; }
-.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); text-decoration: none; font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; }
-.back span { font-size: 24px; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); text-decoration: none; font: 600 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; }
+.back span { font-size: 20px; }
 
 /* Event details (catering.chipotle.com "EVENT DETAILS") */
 .ed { max-width: 500px; margin: 8px auto 0; text-align: center; }
-.ed__t { font: 900 clamp(30px, 4vw, 38px)/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
-.ed__d { margin-top: 8px; font-size: 15px; color: var(--ink-muted); }
+.ed__t { font: 500 32px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.ed__d { margin-top: 8px; font-size: 14px; color: var(--ink-muted); }
 .ed__pkg { margin-top: 10px; font-size: 14px; }
 .ed__tabs { display: flex; justify-content: center; gap: 24px; margin: 22px 0 8px; }
-.ed__tab { padding: 8px 4px; font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 3px solid var(--guac); }
+.ed__tab { padding: 8px 4px; font: 600 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 3px solid var(--guac); }
 .ed__form { display: grid; gap: 18px; margin-top: 18px; text-align: left; }
 .fld { display: grid; gap: 6px; }
-.fld__l { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.fld__l { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
 .fld__l small { font-weight: 500; }
-.fld input, .fld select { width: 100%; min-height: 48px; padding: 0 2px; border: 0; border-bottom: 1.5px solid #c8bfb0; background: transparent; color: var(--ink); font: 600 16px var(--f-body); }
+.fld input, .fld select { width: 100%; min-height: 48px; padding: 0 2px; border: 0; border-bottom: 1.5px solid #c8bfb0; background: transparent; color: var(--ink); font: 600 15px var(--f-body); }
 .fld input:focus-visible, .fld select:focus-visible { outline: none; border-bottom-color: var(--guac); box-shadow: 0 2px 0 var(--guac); }
 .fld__store { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1.5px solid #c8bfb0; font-weight: 600; }
-.fld__store a { color: var(--accent-text); font-weight: 800; font-size: 14px; }
-.ed__err { min-height: 20px; margin: -6px 0 0; font-size: 14px; font-weight: 700; color: var(--chili); text-align: center; }
-.ed__go { justify-self: center; min-height: 50px; padding: 0 32px; border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 900 17px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.fld__store a { color: var(--accent-text); font-weight: 600; font-size: 14px; }
+.ed__err { min-height: 20px; margin: -6px 0 0; font-size: 14px; font-weight: 600; color: var(--chili); text-align: center; }
+.ed__go { justify-self: center; min-height: 50px; padding: 0 32px; border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 600 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .ed__go:hover { background: var(--guac); }
 .ed__go:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ed__note { font-size: 12px; color: var(--ink-muted); text-align: center; }
@@ -282,16 +282,16 @@ async function confirmName(name) {
 .hero__img { aspect-ratio: 3 / 2; background: var(--surface); }
 .hero__img img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .hero__pre { font: 500 18px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; color: var(--ink-muted); }
-.hero__t { margin: 6px 0 14px; font: 900 clamp(40px, 6.5vw, 60px)/0.92 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
-.hero__d { max-width: 46ch; font-size: 15px; line-height: 1.55; }
-.hero__meta { display: flex; flex-wrap: wrap; margin-top: 12px; font-size: 15px; font-weight: 700; }
+.hero__t { margin: 6px 0 14px; font: 500 32px/0.92 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
+.hero__d { max-width: 46ch; font-size: 14px; line-height: 1.55; }
+.hero__meta { display: flex; flex-wrap: wrap; margin-top: 12px; font-size: 14px; font-weight: 600; }
 .hero__meta span + span::before { content: ''; display: inline-block; width: 1px; height: 14px; margin: 0 10px; vertical-align: -2px; background: var(--ink-muted); }
 .evt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 14px 16px; background: var(--surface); font-size: 14px; border-top: 1px solid #d6d1c6; border-bottom: 1px solid #d6d1c6; }
-.evt button { min-height: 40px; padding: 0; border: 0; background: none; color: var(--accent-text); font: 900 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.evt button { min-height: 40px; padding: 0; border: 0; background: none; color: var(--accent-text); font: 600 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .sec { padding: 32px 0 10px; }
-.sec__t { margin-bottom: 16px; font: 900 clamp(26px, 4vw, 32px)/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
-.sec__sub { font-size: 15px; color: var(--ink-muted); }
-.sec__err { margin: -6px 0 14px; font-weight: 700; color: var(--error); }
+.sec__t { margin-bottom: 16px; font: 600 24px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.sec__sub { font-size: 14px; color: var(--ink-muted); }
+.sec__err { margin: -6px 0 14px; font-weight: 600; color: var(--error); }
 .sec__hint { margin-top: 10px; font-size: 13px; color: var(--ink-muted); }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
 /* A required choice that was skipped: red stroke around its options (shown after Add to bag is tapped). */
@@ -302,12 +302,12 @@ async function confirmName(name) {
 .mbar { position: fixed; inset: auto 0 0; z-index: 40; background: #f1f0ee; border-top: 1px solid #dedad2; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .mbar__in { display: flex; align-items: center; gap: 12px 24px; max-width: 1200px; margin: 0 auto; padding: 14px var(--gut-r) 14px var(--gut-l); }
 .mbar__meal { display: grid; gap: 6px; min-width: 0; flex: 1; }
-.mbar__k { font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.03em; }
+.mbar__k { font: 600 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.03em; }
 .mbar__name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mbar__add { flex: none; min-height: 50px; padding: 0 clamp(22px, 5vw, 72px); border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 900 18px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.mbar__add { flex: none; min-height: 50px; padding: 0 clamp(22px, 5vw, 72px); border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 600 18px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .mbar__add:hover { background: var(--guac); }
 .mbar__add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-@media (max-width: 520px) { .mbar__k { display: none; } .mbar__add { padding: 0 18px; font-size: 16px; } }
+@media (max-width: 520px) { .mbar__k { display: none; } .mbar__add { padding: 0 18px; font-size: 15px; } }
 
 /* Phones: photo on the left, description on the right (same layout as wider screens, just smaller). */
 @media (max-width: 699px) {
@@ -315,7 +315,7 @@ async function confirmName(name) {
   .hero__img { aspect-ratio: 1; }
   .hero__img img { width: 100%; height: 100%; }
   .hero__pre { font-size: 12px; }
-  .hero__t { margin: 3px 0 6px; font-size: clamp(26px, 8vw, 34px); }
+  .hero__t { margin: 3px 0 6px; font-size: 32px; }
   .hero__d { font-size: 12.5px; line-height: 1.4; }
   .hero__meta { margin-top: 6px; font-size: 12px; }
 }

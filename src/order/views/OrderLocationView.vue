@@ -77,7 +77,7 @@ function choose(s) {
 </template>
 
 <style scoped>
-.title { font: 400 clamp(34px, 9vw, 48px)/1 var(--f-display); text-transform: uppercase; margin: 6px 0 12px; }
+.title { font: 500 32px/1 var(--f-display); text-transform: uppercase; margin: 6px 0 12px; }
 .lead { color: var(--ink-muted); margin-bottom: 20px; }
 .search { position: relative; display: block; }
 .search svg { position: absolute; left: 16px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); color: var(--ink-muted); }
@@ -89,24 +89,24 @@ function choose(s) {
   border: 1.5px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font: 600 16px var(--f-body); /* 16px keeps iOS from zooming on focus */
+  font: 600 15px var(--f-body); /* 16px keeps iOS from zooming on focus */
 }
 .search input::placeholder { color: var(--ink-muted); }
 .count { margin: 10px 4px 4px; font-size: 14px; color: var(--ink-muted); }
 .grp { margin-top: 24px; }
-.grp__h { font: 400 18px/1 var(--f-cond); letter-spacing: 3px; text-transform: uppercase; color: var(--accent-text); margin-bottom: 8px; }
+.grp__h { font: 500 18px/1 var(--f-cond); letter-spacing: 3px; text-transform: uppercase; color: var(--accent-text); margin-bottom: 8px; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 12px 16px; text-align: left; border-radius: var(--r-md); border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; }
 .row:active:not(:disabled) { transform: scale(0.985); }
 .row:hover:not(:disabled) { border-color: var(--lime); }
 .row:disabled { cursor: default; opacity: 0.6; }
 .row__main { flex: 1; display: grid; gap: 1px; min-width: 0; }
-.row__main strong { font-size: 17px; }
+.row__main strong { font-size: 16px; }
 .row__city { font-size: 14px; color: var(--ink-muted); }
-.row__st { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+.row__st { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
 .row.open .row__st { color: var(--lime); }
 .row.closed .row__st { color: var(--chili); }
 .row svg { width: 22px; height: 22px; flex: none; color: var(--ink-muted); }
 .none { margin-top: 32px; padding: 24px; border-radius: var(--r-md); background: var(--surface); color: var(--ink-muted); display: grid; gap: 4px; }
-.none p:first-child { color: var(--ink); font-weight: 800; }
+.none p:first-child { color: var(--ink); font-weight: 600; }
 </style>

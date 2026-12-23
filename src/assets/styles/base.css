@@ -9,15 +9,16 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font: 400 16px/1.55 var(--f-body);
+  font: 500 15px/1.55 var(--f-body);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 /* Room for the fixed mobile order bar. */
 
 a { color: inherit; }
+b, strong, th { font-weight: 600; }
 img { max-width: 100%; display: block; }
-h1, h2, h3, h4 { margin: 0; font-weight: 400; text-wrap: balance; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; text-wrap: balance; }
 p { margin: 0; }
 button { font: inherit; }
 section { position: relative; }
@@ -47,16 +48,16 @@ section { position: relative; }
 /* Heavy condensed uppercase: every headline, price and button label. */
 .display {
   font-family: var(--f-display);
-  font-weight: 900;
+  font-weight: 600;
   font-stretch: 72%;
   text-transform: uppercase;
   line-height: 0.92;
   letter-spacing: -0.005em;
 }
-.h-sec { font-size: clamp(36px, 5.2vw, 64px); }
+.h-sec { font-size: 24px; }
 .eyebrow {
   font-family: var(--f-display);
-  font-weight: 800;
+  font-weight: 600;
   font-stretch: 80%;
   font-size: 14px;
   letter-spacing: 0.14em;
@@ -64,7 +65,7 @@ section { position: relative; }
   color: var(--accent-text);
 }
 .lead {
-  font-size: clamp(16px, 1.4vw, 18px);
+  font-size: 18px;
   line-height: 1.55;
   color: var(--ink-muted);
   max-width: 56ch;
@@ -90,7 +91,7 @@ section { position: relative; }
   z-index: 100;
   background: var(--guac);
   color: var(--on-green);
-  font-weight: 700;
+  font-weight: 600;
   padding: 12px 20px;
   border-radius: var(--r-pill);
   text-decoration: none;
@@ -110,7 +111,7 @@ section { position: relative; }
 /* Brand name "Fresh Guacado" (src/components/ui/Brand.vue). "Fresh" takes the accent colour;
    sections on green or dark backgrounds set --brand-fresh: var(--lime). */
 .brand { white-space: nowrap; }
-.brand__fresh { color: var(--brand-fresh, var(--guac)); font-weight: bolder; }
+.brand__fresh { color: var(--brand-fresh, var(--guac)); font-weight: 600; }
 
 /* App screens (top bar + bottom tabs). */
 .mk { padding-bottom: calc(var(--app-nav-h) + env(safe-area-inset-bottom, 0px)); }
@@ -118,15 +119,15 @@ section { position: relative; }
 .mk--bare { padding-bottom: 0; }
 
 /* App building blocks (pill buttons, centred screens, floating chips). */
-.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 24px; border: 1.5px solid var(--deep); border-radius: var(--r-pill); background: var(--deep); color: #fff; text-decoration: none; font: 800 14px/1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 24px; border: 1.5px solid var(--deep); border-radius: var(--r-pill); background: var(--deep); color: #fff; text-decoration: none; font: 600 14px/1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
 .pill--line { background: #fff; color: var(--deep); }
 .pill--soft { border-color: #efede8; background: #efede8; color: var(--deep); }
 .center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: calc(100svh - var(--app-nav-h)); padding: 70px 24px 24px; text-align: center; }
-.center h1 { font: 900 30px/1.04 var(--f-display); font-stretch: 74%; text-transform: uppercase; color: var(--deep); }
+.center h1 { font: 500 32px/1.04 var(--f-display); font-stretch: 74%; text-transform: uppercase; color: var(--deep); }
 .center p { font-size: 14px; max-width: 34ch; }
 .center .pill { min-width: 150px; }
-.kick { font: 800 13px/1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.14em; color: var(--guac); }
-.float { position: fixed; z-index: 44; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--shadow-float); color: var(--pit); text-decoration: none; font: 800 14px/1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
+.kick { font: 600 13px/1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.14em; color: var(--guac); }
+.float { position: fixed; z-index: 44; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--shadow-float); color: var(--pit); text-decoration: none; font: 600 14px/1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
 .float svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .float--tl { top: calc(env(safe-area-inset-top, 0px) + 12px); left: var(--gut-l); }
 .float--tr { top: calc(env(safe-area-inset-top, 0px) + 12px); right: var(--gut-r); }

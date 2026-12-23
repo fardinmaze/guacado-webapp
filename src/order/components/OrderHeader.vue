@@ -39,13 +39,13 @@ const status = computed(() => (order.store.value ? storeStatus(order.store.value
 .oh__logo { flex: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; }
 .oh__logo img { width: 92px; height: auto; }
 .chip { flex: 1; min-width: 0; display: grid; text-decoration: none; padding: 6px 14px; min-height: 48px; align-content: center; border-radius: var(--r-md); border: 1.5px solid var(--line); background: var(--surface); line-height: 1.2; }
-.chip--none { color: var(--ink-muted); font-weight: 700; place-content: center; }
-.chip__where { font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip--none { color: var(--ink-muted); font-weight: 600; place-content: center; }
+.chip__where { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chip__st { font-size: 12px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chip__st.open { color: var(--guac); }
 .chip__st.closed { color: var(--chili); }
 .bag { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .bag svg { width: 24px; height: 24px; }
-.bag__n { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--lime); color: var(--on-lime); font: 800 13px/22px var(--f-body); text-align: center; }
+.bag__n { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--lime); color: var(--on-lime); font: 600 13px/22px var(--f-body); text-align: center; }
 @media (max-width: 380px) { .oh__logo img { display: none; } .oh__logo { min-width: 0; } }
 </style>

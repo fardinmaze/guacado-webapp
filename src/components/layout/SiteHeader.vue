@@ -80,11 +80,11 @@ watch(() => route.fullPath, () => (open.value = false))
 }
 .hdr__in { display: flex; align-items: center; gap: 12px; height: var(--header-h); padding: 0 clamp(16px, 2.2vw, 36px); }
 .act--bag { position: relative; }
-.act__n { position: absolute; top: 0; right: 0; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--guac); color: #fff; font: 800 11px/18px var(--f-body); text-align: center; }
+.act__n { position: absolute; top: 0; right: 0; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--guac); color: #fff; font: 600 11px/18px var(--f-body); text-align: center; }
 .hdr__logo img { width: clamp(118px, 12vw, 150px); height: auto; }
 .nav { display: none; gap: 30px; margin-left: 28px; }
 .nav a {
-  font: 900 20px/1 var(--f-display);
+  font: 600 20px/1 var(--f-display);
   font-stretch: 72%;
   text-transform: uppercase;
   letter-spacing: 0.01em;
@@ -95,7 +95,7 @@ watch(() => route.fullPath, () => (open.value = false))
 }
 .nav a:hover, .nav a.router-link-active { border-bottom-color: var(--guac); }
 .hdr__actions { margin-left: auto; display: flex; align-items: center; gap: 22px; }
-.act { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font: 800 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.08em; }
+.act { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font: 600 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.08em; }
 .act svg { width: 22px; height: 22px; }
 .act--find { display: none; }
 .act--find svg { color: var(--ink); width: 18px; height: 18px; }

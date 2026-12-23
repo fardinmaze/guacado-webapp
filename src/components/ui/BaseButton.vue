@@ -29,7 +29,7 @@ defineProps({
   justify-content: center;
   gap: 8px;
   font-family: var(--f-display);
-  font-weight: 800;
+  font-weight: 600;
   font-stretch: 80%;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -43,7 +43,7 @@ defineProps({
 }
 .btn:active { transform: translateY(1px); }
 .btn--sm { font-size: 14px; min-height: 40px; padding: 0 16px; }
-.btn--md { font-size: 16px; min-height: 48px; padding: 0 24px; }
+.btn--md { font-size: 15px; min-height: 48px; padding: 0 24px; }
 .btn--lg { font-size: 19px; min-height: 58px; padding: 0 34px; }
 .btn--block { display: flex; width: 100%; }
 

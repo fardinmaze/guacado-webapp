@@ -34,7 +34,7 @@ const bag = useBagSheet()
 .ib { position: relative; flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
 .ib svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .loc { flex: 1; min-width: 0; height: 46px; display: grid; place-content: center; justify-items: center; gap: 1px; padding: 0 14px; border: 1.5px solid var(--deep); border-radius: var(--r-pill); }
-.loc b { font: 800 14px/1.1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.04em; }
+.loc b { font: 600 14px/1.1 var(--f-display); font-stretch: 88%; text-transform: uppercase; letter-spacing: 0.04em; }
 .loc > span { max-width: 100%; font-size: 12px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.n { position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--salsa); color: #fff; font: 800 12px/20px var(--f-body); text-align: center; }
+.n { position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--salsa); color: #fff; font: 600 12px/20px var(--f-body); text-align: center; }
 </style>

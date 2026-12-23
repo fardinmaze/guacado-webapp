@@ -46,8 +46,8 @@ onBeforeUnmount(() => clearTimeout(timer))
 .splash__img--top { top: -12%; right: -42%; rotate: 24deg; }
 .splash__img--bot { bottom: -10%; left: -30%; rotate: -16deg; }
 .splash__txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-.splash__tag { padding: 7px 14px; background: var(--salsa); color: #fff; font: 900 20px/1 var(--f-display); font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.04em; }
-.splash__title { color: var(--deep); font: 900 clamp(64px, 21vw, 112px)/0.88 var(--f-display); font-stretch: 68%; text-transform: uppercase; text-align: center; text-shadow: 0 0 18px #fbf7ef, 0 0 6px #fbf7ef; }
+.splash__tag { padding: 7px 14px; background: var(--salsa); color: #fff; font: 600 20px/1 var(--f-display); font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.04em; }
+.splash__title { color: var(--deep); font: 500 32px/0.88 var(--f-display); font-stretch: 68%; text-transform: uppercase; text-align: center; text-shadow: 0 0 18px #fbf7ef, 0 0 6px #fbf7ef; }
 @keyframes splash-in { from { opacity: 0; scale: 1.12; } }
 .splash-leave-active { transition: opacity 0.35s; }
 .splash-leave-to { opacity: 0; }

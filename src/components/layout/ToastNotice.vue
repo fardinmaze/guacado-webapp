@@ -16,7 +16,7 @@ const { message, visible } = useToast()
   transform: translate(-50%, 140%);
   background: var(--ink);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   padding: 12px 20px;
   border-radius: var(--r-pill);
   z-index: 90;

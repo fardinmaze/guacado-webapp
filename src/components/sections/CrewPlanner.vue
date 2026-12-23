@@ -67,25 +67,25 @@ const pad = (n) => String(n).padStart(2, '0')
 
 <style scoped>
 .crew { display: grid; gap: 10px; justify-items: center; width: 100%; max-width: 340px; }
-.crew__q { font: 900 22px/1 var(--f-display); font-stretch: 76%; text-transform: uppercase; color: var(--accent-text); }
+.crew__q { font: 600 20px/1 var(--f-display); font-stretch: 76%; text-transform: uppercase; color: var(--accent-text); }
 .crew__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
 .crew__row--col { flex-direction: column; align-items: stretch; }
-.crew__l { font-size: 13px; font-weight: 700; color: var(--ink-muted); text-align: left; }
+.crew__l { font-size: 13px; font-weight: 600; color: var(--ink-muted); text-align: left; }
 .crew__step { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; }
-.crew__step button { width: 40px; height: 40px; border: 0; background: none; font: 700 20px/1 var(--f-body); color: var(--ink); cursor: pointer; border-radius: 50%; }
+.crew__step button { width: 40px; height: 40px; border: 0; background: none; font: 600 20px/1 var(--f-body); color: var(--ink); cursor: pointer; border-radius: 50%; }
 .crew__step button:disabled { opacity: 0.35; cursor: not-allowed; }
-.crew__step output { min-width: 40px; text-align: center; font: 900 22px/1 var(--f-display); font-stretch: 80%; }
+.crew__step output { min-width: 40px; text-align: center; font: 600 20px/1 var(--f-display); font-stretch: 80%; }
 .crew__seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; }
-.crew__seg button { min-height: 38px; border: 0; border-radius: 999px; background: none; color: var(--ink-muted); font: 900 14px/1 var(--f-display); font-stretch: 82%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.crew__seg button { min-height: 38px; border: 0; border-radius: 999px; background: none; color: var(--ink-muted); font: 600 14px/1 var(--f-display); font-stretch: 82%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .crew__seg button[aria-checked='true'] { background: var(--guac); color: #fff; }
 .crew__step button:focus-visible, .crew__seg button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .crew__out { min-height: 64px; display: grid; justify-items: center; align-content: start; gap: 6px; }
-.crew__start { font: 800 12px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); }
+.crew__start { font: 600 12px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); }
 .crew__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 14px; }
-.crew__list b { font: 900 24px/1 var(--f-display); font-stretch: 80%; color: var(--guac); }
+.crew__list b { font: 600 20px/1 var(--f-display); font-stretch: 80%; color: var(--guac); }
 .crew__hint { font-size: 13px; color: var(--ink-muted); max-width: 30ch; }
-.crew__go { width: 100%; max-width: 300px; min-height: 50px; border: 0; border-radius: 3px; background: var(--guac); color: #fff; font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
+.crew__go { width: 100%; max-width: 300px; min-height: 50px; border: 0; border-radius: 3px; background: var(--guac); color: #fff; font: 600 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
 .crew__go:hover { background: var(--guac-dark); }
 .crew__go:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .crew__fine { font-size: 11.5px; color: var(--ink-muted); max-width: 34ch; }

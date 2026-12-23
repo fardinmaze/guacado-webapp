@@ -18,10 +18,10 @@ defineEmits(['update:modelValue'])
 
 <style scoped>
 .qs { display: inline-flex; align-items: center; justify-self: start; align-self: flex-start; border: 1.5px solid #cfc9bc; border-radius: 999px; background: #fff; }
-.qs button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--ink); font: 700 20px/1 var(--f-body); cursor: pointer; }
+.qs button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--ink); font: 600 20px/1 var(--f-body); cursor: pointer; }
 .qs button:disabled { opacity: 0.35; cursor: not-allowed; }
 .qs button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.qs output { min-width: 32px; text-align: center; font: 900 20px/1 var(--f-display); font-stretch: 80%; }
-.qs--sm button { width: 28px; height: 28px; font-size: 16px; }
-.qs--sm output { min-width: 22px; font-size: 16px; }
+.qs output { min-width: 32px; text-align: center; font: 600 20px/1 var(--f-display); font-stretch: 80%; }
+.qs--sm button { width: 28px; height: 28px; font-size: 15px; }
+.qs--sm output { min-width: 22px; font-size: 15px; }
 </style>

@@ -30,12 +30,12 @@ const rows = [
 
 <style scoped>
 .rw { display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; min-height: calc(100svh - var(--app-nav-h)); padding: calc(env(safe-area-inset-top, 0px) + 44px) 24px 24px; }
-h1 { font: 900 34px/1.04 var(--f-display); font-stretch: 74%; text-transform: uppercase; color: var(--deep); }
+h1 { font: 500 32px/1.04 var(--f-display); font-stretch: 74%; text-transform: uppercase; color: var(--deep); }
 .lede { margin-top: 10px; font-size: 14px; color: var(--ink-muted); }
 ul { list-style: none; margin: 28px 0; padding: 0; display: grid; gap: 30px; }
 li { display: flex; gap: 18px; align-items: center; }
 li svg { flex: none; width: 58px; height: 58px; padding: 13px; border-radius: 50%; border: 2px dotted var(--guac); fill: none; stroke: var(--guac); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-h2 { font-size: 15px; font-weight: 800; }
+h2 { font-size: 14px; font-weight: 600; }
 li p { font-size: 14px; line-height: 1.4; }
 .act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
 .act .pill { min-height: 52px; }

@@ -31,10 +31,10 @@ const soon = () => toast('Accounts are not open yet. Your bag is saved on this d
 
 <style scoped>
 .ac { display: grid; justify-items: center; gap: 12px; padding: 4px 24px 28px; text-align: center; color: var(--deep); }
-h1 { font: 900 28px/1.04 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+h1 { font: 500 32px/1.04 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
 .pill { min-width: 180px; }
-.more { padding: 8px; color: var(--pit); text-decoration: none; font: 800 12px/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.08em; }
+.more { padding: 8px; color: var(--pit); text-decoration: none; font: 600 12px/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.08em; }
 .rows { list-style: none; margin: 0; padding: 0 0 40px; background: #efeeec; }
 .rows li { border-bottom: 1px solid #dcdad5; }
-.rows a, .rows button { display: block; width: 100%; padding: 18px var(--gut-l); border: 0; background: none; color: var(--ink); text-align: left; text-decoration: none; font: inherit; font-size: 15px; cursor: pointer; }
+.rows a, .rows button { display: block; width: 100%; padding: 18px var(--gut-l); border: 0; background: none; color: var(--ink); text-align: left; text-decoration: none; font: inherit; font-size: 14px; cursor: pointer; }
 </style>

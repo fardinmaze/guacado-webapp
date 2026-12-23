@@ -122,16 +122,16 @@ onBeforeUnmount(() => {
 @media (max-width: 819px) { .lp__box { grid-template-rows: 1fr 200px; height: 100%; } .lp { padding: 0; } .lp__box { border-radius: 0; } }
 .lp__side { display: flex; flex-direction: column; min-height: 0; padding: 20px 20px 0; }
 .lp__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.lp__t { font: 900 28px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.lp__t { font: 500 32px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
 .lp__x { width: 40px; height: 40px; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; display: grid; place-items: center; cursor: pointer; }
 .lp__x svg { width: 18px; height: 18px; }
 .lp__tabs { display: flex; gap: 22px; margin: 16px 0 12px; border-bottom: 1px solid var(--line); }
-.lp__tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-muted); font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.lp__tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-muted); font: 600 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .lp__tab svg { width: 20px; height: 20px; }
 .lp__tab[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--guac); }
 .lp__search { position: relative; display: block; }
 .lp__search svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-muted); }
-.lp__search input { width: 100%; min-height: 48px; padding: 0 14px 0 42px; border: 1.5px solid #c8bfb0; border-radius: 4px; font: 600 16px var(--f-body); color: var(--ink); }
+.lp__search input { width: 100%; min-height: 48px; padding: 0 14px 0 42px; border: 1.5px solid #c8bfb0; border-radius: 4px; font: 600 15px var(--f-body); color: var(--ink); }
 .lp__search input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .lp__count { margin: 10px 0 6px; font-size: 13px; color: var(--ink-muted); }
 .lp__list { list-style: none; margin: 0; padding: 0 0 16px; overflow-y: auto; flex: 1; }
@@ -141,14 +141,14 @@ onBeforeUnmount(() => {
 .lp__pick:disabled { cursor: default; opacity: 0.6; }
 .lp__addr { display: grid; gap: 2px; }
 .lp__addr span { font-size: 13px; color: var(--ink-muted); }
-.lp__open { font-size: 12px; font-weight: 700; color: var(--accent-text); }
-.lp__soon { justify-self: start; padding: 3px 8px; border-radius: 999px; background: var(--chili); color: #fff; font: 800 11px/1 var(--f-display); text-transform: uppercase; }
-.lp__go { flex: none; display: inline-grid; place-items: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: 3px; background: var(--guac); color: #fff; text-decoration: none; font: 900 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.lp__open { font-size: 12px; font-weight: 600; color: var(--accent-text); }
+.lp__soon { justify-self: start; padding: 3px 8px; border-radius: 999px; background: var(--chili); color: #fff; font: 600 11px/1 var(--f-display); text-transform: uppercase; }
+.lp__go { flex: none; display: inline-grid; place-items: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: 3px; background: var(--guac); color: #fff; text-decoration: none; font: 600 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .lp__go:hover { background: var(--guac-dark); }
-.lp__go--wide { width: 100%; min-height: 50px; font-size: 17px; }
+.lp__go--wide { width: 100%; min-height: 50px; font-size: 16px; }
 .lp__go:focus-visible, .lp__pick:focus-visible, .lp__tab:focus-visible, .lp__x:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .lp__empty { padding: 12px 0; color: var(--ink-muted); font-size: 14px; }
-.lp__del { display: grid; gap: 16px; padding: 12px 0; font-size: 15px; line-height: 1.5; }
+.lp__del { display: grid; gap: 16px; padding: 12px 0; font-size: 14px; line-height: 1.5; }
 .lp__map { background: var(--surface); }
 .lp__map iframe { width: 100%; height: 100%; border: 0; display: block; }
 .lp__go, .lp__go--wide { border-radius: var(--r-pill); background: var(--deep); }

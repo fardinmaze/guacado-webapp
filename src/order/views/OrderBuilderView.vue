@@ -385,7 +385,7 @@ async function confirmName(name) {
 
 <style scoped>
 .bd { max-width: 840px; margin: 0 auto; }
-.back { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--ink); text-decoration: none; font: 900 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--ink); text-decoration: none; font: 600 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; }
 .back span { font-size: 20px; }
 
 /* Hero: photo left, "BUILD YOUR" + big base name + description right, rule underneath. */
@@ -394,16 +394,16 @@ async function confirmName(name) {
 .hero__img { display: grid; place-items: center; }
 .hero__img img { width: min(100%, 200px); height: 140px; object-fit: contain; }
 .hero__pre { font: 500 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink-muted); }
-.hero__t { margin: 4px 0 8px; font: 900 clamp(34px, 6vw, 48px)/0.92 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
+.hero__t { margin: 4px 0 8px; font: 500 32px/0.92 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
 .hero__d { max-width: 46ch; font-size: 13px; line-height: 1.45; }
-.hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
-.hero__change { min-height: 32px; padding: 0; border: 0; background: none; color: var(--accent-text); font: 900 12px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+.hero__change { min-height: 32px; padding: 0; border: 0; background: none; color: var(--accent-text); font: 600 12px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 /* Tags: sticky under the order header; scroll sideways on phones. */
 .tags { position: sticky; top: calc(65px + env(safe-area-inset-top, 0px)); z-index: 30; margin: 0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l)); background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .tags__row { position: relative; list-style: none; margin: 0; padding: 10px var(--gut-r) 10px var(--gut-l); display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .tags__row::-webkit-scrollbar { display: none; }
-.tag { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px 0 10px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 800 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+.tag { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px 0 10px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 600 14px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
 .tag:hover { border-color: var(--ink); }
 .tag:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .tag__ic { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; }
@@ -423,9 +423,9 @@ async function confirmName(name) {
 /* Portions */
 .sec { padding: 22px 0 8px; }
 .sec__head { margin-bottom: 10px; }
-.sec__t { font: 900 clamp(22px, 4vw, 28px)/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.sec__t { font: 600 24px/1 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
 .sec__sub { margin-top: 6px; font-size: 13px; color: var(--ink-muted); }
-.sec__err { margin: -6px 0 14px; font-weight: 700; color: var(--error); }
+.sec__err { margin: -6px 0 14px; font-weight: 600; color: var(--error); }
 .sec__hint { margin-top: 10px; font-size: 13px; color: var(--ink-muted); }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 /* A required choice that was skipped: red stroke around its options (shown after Add to bag is tapped). */
@@ -441,9 +441,9 @@ async function confirmName(name) {
 .mnext:hover { background: var(--guac); }
 .mnext:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .mbar__meal { display: grid; gap: 6px; min-width: 0; flex: 1; }
-.mbar__k { font: 900 16px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.03em; }
+.mbar__k { font: 600 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.03em; }
 .mbar__name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mbar__add { flex: none; min-height: 42px; padding: 0 clamp(20px, 4vw, 56px); border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 900 15px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
+.mbar__add { flex: none; min-height: 42px; padding: 0 clamp(20px, 4vw, 56px); border: 0; border-radius: 3px; background: var(--ink); color: #fff; font: 600 14px/1 var(--f-display); font-stretch: 80%; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; }
 .mbar__add:hover { background: var(--guac); }
 .mbar__add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 520px) { .mbar__k { display: none; } .mbar__add { padding: 0 16px; font-size: 14px; } }
@@ -456,7 +456,7 @@ async function confirmName(name) {
   .hero__img { aspect-ratio: 1; }
   .hero__img img { width: 100%; height: 100%; }
   .hero__pre { font-size: 12px; }
-  .hero__t { margin: 3px 0 6px; font-size: clamp(26px, 8vw, 34px); }
+  .hero__t { margin: 3px 0 6px; font-size: 32px; }
   .hero__d { font-size: 12.5px; line-height: 1.4; }
   .hero__meta { margin-top: 6px; font-size: 12px; }
 }

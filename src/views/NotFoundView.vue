@@ -16,7 +16,7 @@ import BaseButton from '@/components/ui/BaseButton.vue'
 
 <style scoped>
 .nf { min-height: 60vh; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 64px 20px; }
-h1 { font-size: clamp(40px, 6vw, 80px); max-width: 16ch; }
+h1 { font-size: 32px; max-width: 16ch; }
 p { color: var(--ink-muted); max-width: 44ch; }
 .nf__btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 </style>

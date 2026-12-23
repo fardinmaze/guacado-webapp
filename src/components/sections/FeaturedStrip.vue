@@ -78,8 +78,8 @@ const favorites = [
 .feat { list-style: none; margin: 0 auto; padding: 6px var(--gut-r) 16px var(--gut-l); max-width: 560px; display: grid; gap: 34px; }
 .fc { display: grid; gap: 8px; color: var(--deep); }
 .fc__img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; margin-bottom: 8px; }
-.fc__badge { justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--deep); color: #fff; font: 800 11px/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.06em; }
-.fc__name { font: 900 27px/1.02 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.fc__badge { justify-self: start; padding: 4px 10px; border-radius: 999px; background: var(--deep); color: #fff; font: 600 11px/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.06em; }
+.fc__name { font: 600 24px/1.02 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
 .fc__meta { display: flex; gap: 12px; font-size: 14px; color: var(--ink-muted); }
 .fc__text { font-size: 13.5px; line-height: 1.45; margin-bottom: 8px; color: var(--ink); }
 .fc .pill { width: 100%; }

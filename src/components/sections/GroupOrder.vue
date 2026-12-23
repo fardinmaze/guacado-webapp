@@ -21,5 +21,5 @@ const groupOrderImg = '/media/catering/group-order.webp'
 /* Photo across the full card width, flush with the card's top and sides. */
 .cc__media { position: relative; display: block; width: calc(100% + 2 * var(--pad)); margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 6px; height: clamp(180px, 24vw, 250px); }
 .cc__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cc h2 { font: 900 clamp(26px, 3vw, 34px)/1 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
+.cc h2 { font: 600 24px/1 var(--f-display); font-stretch: 72%; text-transform: uppercase; }
 </style>

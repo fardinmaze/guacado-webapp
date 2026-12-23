@@ -39,7 +39,7 @@ const at = computed(() => tabs.findIndex((t) => t.to === route.path))
 .bn__drop { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45)); box-shadow: 0 3px 10px -3px rgba(10, 25, 18, 0.28), inset 0 1px 1px #fff, inset 0 -2px 5px rgba(0, 109, 68, 0.14), 0 0 0 0.5px rgba(20, 35, 27, 0.08); animation: drop 0.45s ease-out; }
 @keyframes drop { 35% { transform: scale(1.18, 0.9); } 70% { transform: scale(0.96, 1.03); } }
 
-.bn__a { display: grid; place-items: center; min-width: 0; min-height: 48px; border-radius: var(--r-pill); text-decoration: none; color: var(--ink); font: 900 13.5px/1 var(--f-display); font-stretch: 70%; text-transform: uppercase; letter-spacing: 0.01em; text-shadow: 0 0 8px rgba(255, 255, 255, 0.95); transition: color 0.2s, transform 0.15s; }
+.bn__a { display: grid; place-items: center; min-width: 0; min-height: 48px; border-radius: var(--r-pill); text-decoration: none; color: var(--ink); font: 600 13.5px/1 var(--f-display); font-stretch: 70%; text-transform: uppercase; letter-spacing: 0.01em; text-shadow: 0 0 8px rgba(255, 255, 255, 0.95); transition: color 0.2s, transform 0.15s; }
 .bn__a:active { transform: scale(0.92); }
 .bn__a.on { color: var(--guac); }
 

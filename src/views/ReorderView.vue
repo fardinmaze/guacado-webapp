@@ -12,6 +12,6 @@ const bag = useBagSheet()
     <h1>You haven't ordered<br />from us before?</h1>
     <p>We can fix that</p>
     <RouterLink to="/menu" class="pill">Order now</RouterLink>
-    <button v-if="order.count.value" type="button" class="pill pill--line" @click="bag.show()">View your bag ({{ order.count.value }})</button>
+    <button v-if="order.count.value" type="button" class="pill pill--line" @click="bag.show()">View {{ order.bagTitle.value.toLowerCase() === 'your bag' ? 'your bag' : order.bagTitle.value }} ({{ order.count.value }})</button>
   </div>
 </template>

@@ -59,8 +59,8 @@ const cats = [
 .cat__img img { width: 100%; height: 100px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(20, 35, 27, 0.16)); }
 .cat__img.is-photo img { object-fit: cover; border-radius: 10px; filter: none; }
 .cat__text { display: grid; justify-items: start; gap: 5px; min-width: 0; }
-.cat__badge { background: var(--deep); color: #fff; font: 800 10px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 9px; border-radius: 999px; }
-.cat__name { font: 900 22px/1.02 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
+.cat__badge { background: var(--deep); color: #fff; font: 600 10px/1 var(--f-display); font-stretch: 85%; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 9px; border-radius: 999px; }
+.cat__name { font: 600 20px/1.02 var(--f-display); font-stretch: 74%; text-transform: uppercase; }
 .cat__sub { font-size: 12.5px; color: var(--ink-muted); }
 .cat:active { background: var(--surface); }
 </style>

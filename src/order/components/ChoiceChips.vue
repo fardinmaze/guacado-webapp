@@ -26,7 +26,7 @@ defineEmits(['update:modelValue'])
 
 <style scoped>
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 2px; }
-.chip { min-height: 36px; padding: 0 12px; border: 1.5px solid #c8bfb0; border-radius: 999px; background: #fff; color: var(--ink); font: 700 13px/1 var(--f-body); cursor: pointer; }
+.chip { min-height: 36px; padding: 0 12px; border: 1.5px solid #c8bfb0; border-radius: 999px; background: #fff; color: var(--ink); font: 600 13px/1 var(--f-body); cursor: pointer; }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-checked='true'] { background: var(--guac); border-color: var(--guac); color: #fff; }
 .chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

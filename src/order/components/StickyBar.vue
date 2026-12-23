@@ -32,8 +32,8 @@ defineProps({
 }
 .bar__in { display: flex; align-items: center; gap: 16px; max-width: 720px; margin: 0 auto; padding: 12px var(--gut-r) 12px var(--gut-l); }
 .bar__sum { display: grid; min-width: 0; }
-.bar__cap { font-size: 14px; font-weight: 700; color: var(--on-night); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar__total { font: 400 32px/1 var(--f-cond); letter-spacing: 1px; color: var(--lime); }
+.bar__cap { font-size: 14px; font-weight: 600; color: var(--on-night); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar__total { font: 500 24px/1 var(--f-cond); letter-spacing: 1px; color: var(--lime); }
 .bar__act { margin-left: auto; display: flex; gap: 8px; }
 .bar__act :deep(.btn) { min-height: 52px; padding-inline: 24px; }
 </style>
