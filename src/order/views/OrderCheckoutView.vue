@@ -110,7 +110,7 @@ const eta = computed(() => asapMinutes(12, 0))
         <li v-for="x in lines" :key="x.l.id">
           <div>
             <strong>{{ x.l.qty }} × {{ x.item.name }}</strong>
-            <span v-if="x.l.label" class="for"> for {{ x.l.label }}</span>
+            <span v-if="x.l.label" class="for"> for {{ order.nameFor(x.l) }}</span>
             <p v-if="x.parts.length" class="parts">{{ x.parts.join(' · ') }}</p>
           </div>
           <span class="p">{{ cents(x.price) }}</span>
